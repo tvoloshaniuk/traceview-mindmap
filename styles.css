@@ -171,6 +171,7 @@
 .tvm-node-content code { overflow-wrap: anywhere; white-space: pre-wrap; }
 .tvm-node-content blockquote { margin: 4px 0; padding-left: 9px; }
 .tvm-node-content img, .tvm-node-content video { max-width: 100%; max-height: 220px; object-fit: contain; }
+.tvm-node.has-custom-size .tvm-node-content img, .tvm-node-content img[width], .tvm-node-content .image-embed[width] img { max-height: none; }
 .tvm-node-content h1, .tvm-node-content h2, .tvm-node-content h3,
 .tvm-node-content h4, .tvm-node-content h5, .tvm-node-content h6 { font-size: 1em; line-height: 1.5; margin: 0; }
 .tvm-node-content a { cursor: pointer; }

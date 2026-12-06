@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.73
+
+### Fixed
+
+- Honor image dimensions saved by the native editor and allow images to grow inside manually resized nodes. Compact unsized previews retain their existing height limit.
+
 ## 1.0.72
 
 ### Fixed
