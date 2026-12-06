@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.72
+
+### Fixed
+
+- Apply the embedded-note font setting to previews inside a parent node editor too. Direct preview, direct editing and editing through the parent now share the same configured font size.
+- Let embedded-note editors inherit the theme text size when no custom embedded-note size is set, without changing ordinary node fonts.
+
 ## 1.0.71
 
 ### Fixed

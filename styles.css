@@ -359,7 +359,7 @@
 .tvm-node:not(.is-editing) .tvm-node-content .markdown-embed.internal-embed:hover { outline: 2px solid var(--interactive-accent); outline-offset: -2px; border-inline-start-color: var(--interactive-accent); cursor: text; }
 .tvm-node.is-editing.is-editing-embed > .tvm-node-content { display: block; }
 .tvm-embed-context-muted { opacity: .45; pointer-events: none; }
-.tvm-embedded-note-editor { display: block; color: var(--text-normal); cursor: text; }
+.tvm-embedded-note-editor { display: block; color: var(--text-normal); cursor: text; font-size: var(--font-text-size, var(--font-ui-small, 14px)); }
 .tvm-node .tvm-node-resize { position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; opacity: 0; cursor: nwse-resize; touch-action: none; }
 .tvm-node .tvm-node-resize::after { content: ''; position: absolute; right: 2px; bottom: 2px; width: 7px; height: 7px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); }
 .tvm-node:is(:hover, .is-selected) .tvm-node-resize, .tvm-node .tvm-node-resize:focus-visible { opacity: 1; }
@@ -367,6 +367,8 @@
 .tvm-surface.is-resizing-node, .tvm-surface.is-resizing-node * { cursor: nwse-resize !important; }
 .tvm-map-view.has-embed-font-size .tvm-node-content .markdown-embed,
 .tvm-map-view.has-embed-font-size .tvm-node-content .markdown-embed .markdown-preview-view,
+.tvm-map-view.has-embed-font-size .tvm-native-editor .markdown-embed,
+.tvm-map-view.has-embed-font-size .tvm-native-editor .markdown-embed .markdown-preview-view,
 .tvm-map-view.has-embed-font-size .tvm-embedded-note-editor { font-size: var(--tvm-embed-font-size); --font-text-size: var(--tvm-embed-font-size); }
 ::highlight(traceview-search) { background-color: color-mix(in srgb, var(--interactive-accent, #705dcf) 30%, var(--background-primary, #fff)); color: var(--text-normal, #27272a); }
 .tvm-inline-editor { position: relative; }
