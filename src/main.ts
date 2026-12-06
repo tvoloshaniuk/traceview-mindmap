@@ -23,6 +23,8 @@ import { DraftRecovery, type LocalDraft } from './draft-recovery';
 import { NodeTemplatePicker, type NodeTemplate } from './node-templates';
 import { attachImagePaste, saveClipboardImage } from './image-paste';
 import { attachNodeTools, ConfirmDialog, DateDialog, EmbeddedNotePicker, MapPicker, NotePicker, TextDialog } from './editor';
+import { expandCopyEmbeds, rebaseCopyLinks } from './embed-copy';
+import { resolveSubpath } from 'obsidian';
 import { exportHtml, exportSvg } from './export';
 import { guardedChange, History, restoreViewState, serializeViewState } from './session';
 import type { MapDocument, MapLayout, MapNode, MapViewState, NodeAction, Step, WidthMode, DropPosition, EmbeddedEditContext } from './types';
@@ -43,8 +45,8 @@ function hasLargeVisibleTree(doc: MapDocument, state?: MapViewState): boolean {
   }
   return false;
 }
-interface Settings extends MapRules { previousPluginId?: string; language: LanguageSetting; nodeEditor: 'native' | 'text'; autoOpen: boolean; rememberLastMode: boolean; autoRestoreLargeMaps: boolean; queueExcludedMaps: string; queueExcludedBranches: string; queueMetric: QueueMetric; queueTaskMarker: boolean; queueStepTag: boolean; collapseOnLeft: boolean; arrowAcrossBranches: boolean; toolbarMode: ToolbarMode; queueToolbarMode: ToolbarMode; showMapPreviews: boolean; collapsePastedBranches: boolean; hotkeys: Record<string, string>; widthMode: WidthMode; embeddedNoteFontSize: number; nodeMaxHeight: number; showDesktopCreationHandles: boolean; }
-const DEFAULT_SETTINGS: Settings = { patternMode: 'glob', mapPatterns: '*.mindmap.md\n🎯*.md', language: 'auto', nodeEditor: 'native', autoOpen: false, rememberLastMode: false, autoRestoreLargeMaps: true, queueExcludedMaps: 'архів тижнів\nold', queueExcludedBranches: '🧊\n❌', queueMetric: 'open-total', queueTaskMarker: true, queueStepTag: true, collapseOnLeft: false, arrowAcrossBranches: false, toolbarMode: 'visible', queueToolbarMode: 'visible', showMapPreviews: true, collapsePastedBranches: true, hotkeys: {}, widthMode: 'fixed', embeddedNoteFontSize: 0, nodeMaxHeight: 0, showDesktopCreationHandles: false };
+interface Settings extends MapRules { previousPluginId?: string; language: LanguageSetting; copyEmbedDepth: number; nodeEditor: 'native' | 'text'; autoOpen: boolean; rememberLastMode: boolean; autoRestoreLargeMaps: boolean; queueExcludedMaps: string; queueExcludedBranches: string; queueMetric: QueueMetric; queueTaskMarker: boolean; queueStepTag: boolean; collapseOnLeft: boolean; arrowAcrossBranches: boolean; toolbarMode: ToolbarMode; queueToolbarMode: ToolbarMode; showMapPreviews: boolean; collapsePastedBranches: boolean; hotkeys: Record<string, string>; widthMode: WidthMode; embeddedNoteFontSize: number; nodeMaxHeight: number; showDesktopCreationHandles: boolean; }
+const DEFAULT_SETTINGS: Settings = { patternMode: 'glob', mapPatterns: '*.mindmap.md\n🎯*.md', language: 'auto', copyEmbedDepth: 1, nodeEditor: 'native', autoOpen: false, rememberLastMode: false, autoRestoreLargeMaps: true, queueExcludedMaps: 'архів тижнів\nold', queueExcludedBranches: '🧊\n❌', queueMetric: 'open-total', queueTaskMarker: true, queueStepTag: true, collapseOnLeft: false, arrowAcrossBranches: false, toolbarMode: 'visible', queueToolbarMode: 'visible', showMapPreviews: true, collapsePastedBranches: true, hotkeys: {}, widthMode: 'fixed', embeddedNoteFontSize: 0, nodeMaxHeight: 0, showDesktopCreationHandles: false };
 const widthModes = (): [WidthMode, string][] => [['fixed', t("Fixed width")], ['content', t("Fit node content")], ['column', t("Fit visible column")]];
 type ToolbarMode = 'visible' | 'hover' | 'hidden';
 const toolbarModes = (): [ToolbarMode, string][] => [
@@ -140,6 +142,7 @@ export default class TraceViewMindmap extends Plugin {
       if (!Array.isArray(paths) && this.settings.previousPluginId) paths = this.app.loadLocalStorage(this.settings.previousPluginId + ':source-preferences');
       if (Array.isArray(paths)) { this.sourcePreferences = new Set(paths.filter(path => typeof path === 'string')); this.rememberSource(); }
     } catch { /* Optional local preferences. */ }
+    this.settings.copyEmbedDepth = [0,1,2,3].includes(this.settings.copyEmbedDepth) ? this.settings.copyEmbedDepth : 1;
     this.settings.rememberLastMode = saved?.rememberLastMode === true;
     this.settings.showDesktopCreationHandles = saved?.showDesktopCreationHandles === true;
     if (!['open', 'open-total', 'closed-total', 'total'].includes(this.settings.queueMetric)) this.settings.queueMetric = 'open-total';
@@ -1021,6 +1024,48 @@ class MapView extends EditableFileView {
     } catch (error) { await this.reload(); throw error; }
     finally { this.changing = false; this.refreshDeleteButton(); }
   }
+  private async copyBranchText(text: string, sourcePath: string): Promise<void> {
+    const depth = this.plugin.settings.copyEmbedDepth;
+    if (!depth || !/!\[\[/.test(text)) { await this.plugin.copy(text); return; }
+    const copy = async (expand: boolean) => {
+      const value = expand ? await expandCopyEmbeds(text, sourcePath, depth, async (target, from) => {
+        const {path, subpath} = parseLinktext(target);
+        const file = path ? this.app.metadataCache.getFirstLinkpathDest(path, from) : this.app.vault.getAbstractFileByPath(from);
+        if (!(file instanceof TFile) || file.extension !== 'md' || file.stat.size > 256_000) return null;
+        const original = await this.app.vault.cachedRead(file);
+        let content = original;
+        if (subpath) {
+          const cache = this.app.metadataCache.getFileCache(file);
+          const range = cache ? resolveSubpath(cache, subpath) : null;
+          if (!range) return null;
+          content = original.slice(range.start.offset, range.end?.offset ?? original.length);
+        } else content = content.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
+        content = rebaseCopyLinks(content, link => {
+          const destination = link ? this.app.metadataCache.getFirstLinkpathDest(link, file.path) : file;
+          return destination?.path ?? null;
+        });
+        return {path:file.path, text:content};
+      }) : text;
+      await this.plugin.copy(value);
+    };
+    const modal = new Modal(this.app);
+    modal.onOpen = () => {
+      modal.titleEl.setText(t("Copy embedded note contents?"));
+      modal.contentEl.createEl('p', {text:t("Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.")});
+      const setting = new Setting(modal.contentEl);
+      let copying = false;
+      const submit = async (expand: boolean) => {
+        if (copying) return; copying = true;
+        for (const button of modal.contentEl.querySelectorAll('button')) button.disabled = true;
+        try { await copy(expand); modal.close(); }
+        catch (error) { new Notice(message(error),8000); copying=false; for (const button of modal.contentEl.querySelectorAll('button')) button.disabled=false; }
+      };
+      setting.addButton(button=>button.setButtonText(t("Copy links")).onClick(()=>{void submit(false);}));
+      setting.addButton(button=>button.setButtonText(t("Expand and copy")).setCta().onClick(()=>{void submit(true);}));
+    };
+    modal.open();
+  }
+
   private async reparent(ids: string[], target: string, position: DropPosition): Promise<void> {
     const doc = this.doc;
     if (!doc || this.changing || this.cutting || this.surface?.isEditing()) return;
@@ -1076,7 +1121,7 @@ class MapView extends EditableFileView {
           this.surface?.revealSelection(ids);
           return;
         }
-        if (action === 'copy') { await this.plugin.copy(copyBranches(doc, ids)); return; }
+        if (action === 'copy') { await this.copyBranchText(copyBranches(doc, ids), path); return; }
         if (action === 'delete' || action === 'cut') {
           const next = deleteNodes(doc, ids);
           if (action === 'cut') {
@@ -1133,7 +1178,7 @@ class MapView extends EditableFileView {
         return;
       }
       if (action === 'source') { const file = this.app.vault.getAbstractFileByPath(this.path); if (file instanceof TFile) await this.plugin.source(file, node.line, this.leaf); return; }
-      if (action === 'copy') { await this.plugin.copy(copyBranch(doc, id)); return; }
+      if (action === 'copy') { await this.copyBranchText(copyBranch(doc, id), path); return; }
       if (action === 'cut') {
         const next = deleteNode(doc, id);
         this.cutting = true;
@@ -2103,6 +2148,12 @@ class SettingsTab extends PluginSettingTab {
         this.plugin.settings[key] = value; await this.plugin.saveData(this.plugin.settings); this.plugin.refreshQueues();
       }));
     }
+    new Setting(this.containerEl).setName(t("Copy embedded note depth")).setDesc(t("0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.")).addDropdown(dropdown => {
+      for (const level of [0,1,2,3]) dropdown.addOption(String(level),String(level));
+      dropdown.setValue(String(this.plugin.settings.copyEmbedDepth)).onChange(async value => {
+        this.plugin.settings.copyEmbedDepth=Number(value);await this.plugin.saveData(this.plugin.settings);
+      });
+    });
     this.containerEl.createEl('h3', {text: t("Map appearance")});
     if (!Platform.isMobile) {
       new Setting(this.containerEl).setName(t("Map toolbar")).addDropdown(dropdown => {

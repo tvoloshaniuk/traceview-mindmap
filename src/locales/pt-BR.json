@@ -1,4 +1,10 @@
 {
+  "Copy embedded note contents?": "Copiar o conteúdo das notas incorporadas?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Escolha links ou conteúdo. A profundidade configurada é usada; notas ausentes, cíclicas ou grandes demais permanecem como links.",
+  "Copy links": "Copiar links",
+  "Expand and copy": "Expandir e copiar",
+  "Copy embedded note depth": "Profundidade das notas ao copiar",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 mantém os links. Até 3 níveis, 32 notas e 512.000 caracteres; conteúdos maiores permanecem como links.",
   "Clear selection": "Limpar seleção",
   "Drag to reorder steps": "Arraste para reordenar as etapas",
   "Reset all node sizes…": "Redefinir o tamanho de todos os nós…",

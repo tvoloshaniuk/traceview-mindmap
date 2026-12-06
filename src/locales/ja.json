@@ -1,4 +1,10 @@
 {
+  "Copy embedded note contents?": "埋め込みノートの内容をコピーしますか？",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "リンクまたは内容を選びます。設定した深さを使用し、未存在・循環参照・大きすぎるノートはリンクのまま残します。",
+  "Copy links": "リンクをコピー",
+  "Expand and copy": "展開してコピー",
+  "Copy embedded note depth": "コピー時の埋め込みの深さ",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 はリンクを保持。最大 3 階層、32 ノート、512,000 文字。それ以上の内容はリンクのまま残します。",
   "Clear selection": "選択を解除",
   "Drag to reorder steps": "ドラッグしてステップを並べ替え",
   "Reset all node sizes…": "すべてのノードのサイズをリセット…",

@@ -1,4 +1,10 @@
 {
+  "Copy embedded note contents?": "Копіювати вміст вкладених нотаток?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Обери посилання або вміст нотаток. Підстановка враховує налаштовану глибину; відсутні, циклічні та завеликі вкладення залишаються посиланнями.",
+  "Copy links": "Копіювати посилання",
+  "Expand and copy": "Підставити й копіювати",
+  "Copy embedded note depth": "Глибина підстановки при копіюванні",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 залишає посилання. До 3 рівнів, 32 нотаток і 512 000 символів; завеликий вміст залишається посиланнями.",
   "Clear selection": "Зняти виділення",
   "Drag to reorder steps": "Перетягніть, щоб змінити порядок кроків",
   "Reset all node sizes…": "Скинути розміри всіх вузлів…",

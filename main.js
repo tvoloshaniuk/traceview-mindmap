@@ -358,6 +358,12 @@ module.exports = __toCommonJS(main_exports);
 
 // src/locales/en.json
 var en_default = {
+  "Copy embedded note contents?": "Copy embedded note contents?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.",
+  "Copy links": "Copy links",
+  "Expand and copy": "Expand and copy",
+  "Copy embedded note depth": "Copy embedded note depth",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.",
   "Clear selection": "Clear selection",
   "Drag to reorder steps": "Drag to reorder steps",
   "Reset all node sizes\u2026": "Reset all node sizes\u2026",
@@ -753,6 +759,12 @@ var en_default = {
 
 // src/locales/uk.json
 var uk_default = {
+  "Copy embedded note contents?": "\u041A\u043E\u043F\u0456\u044E\u0432\u0430\u0442\u0438 \u0432\u043C\u0456\u0441\u0442 \u0432\u043A\u043B\u0430\u0434\u0435\u043D\u0438\u0445 \u043D\u043E\u0442\u0430\u0442\u043E\u043A?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u041E\u0431\u0435\u0440\u0438 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F \u0430\u0431\u043E \u0432\u043C\u0456\u0441\u0442 \u043D\u043E\u0442\u0430\u0442\u043E\u043A. \u041F\u0456\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u0432\u0440\u0430\u0445\u043E\u0432\u0443\u0454 \u043D\u0430\u043B\u0430\u0448\u0442\u043E\u0432\u0430\u043D\u0443 \u0433\u043B\u0438\u0431\u0438\u043D\u0443; \u0432\u0456\u0434\u0441\u0443\u0442\u043D\u0456, \u0446\u0438\u043A\u043B\u0456\u0447\u043D\u0456 \u0442\u0430 \u0437\u0430\u0432\u0435\u043B\u0438\u043A\u0456 \u0432\u043A\u043B\u0430\u0434\u0435\u043D\u043D\u044F \u0437\u0430\u043B\u0438\u0448\u0430\u044E\u0442\u044C\u0441\u044F \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F\u043C\u0438.",
+  "Copy links": "\u041A\u043E\u043F\u0456\u044E\u0432\u0430\u0442\u0438 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F",
+  "Expand and copy": "\u041F\u0456\u0434\u0441\u0442\u0430\u0432\u0438\u0442\u0438 \u0439 \u043A\u043E\u043F\u0456\u044E\u0432\u0430\u0442\u0438",
+  "Copy embedded note depth": "\u0413\u043B\u0438\u0431\u0438\u043D\u0430 \u043F\u0456\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438 \u043F\u0440\u0438 \u043A\u043E\u043F\u0456\u044E\u0432\u0430\u043D\u043D\u0456",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 \u0437\u0430\u043B\u0438\u0448\u0430\u0454 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F. \u0414\u043E 3 \u0440\u0456\u0432\u043D\u0456\u0432, 32 \u043D\u043E\u0442\u0430\u0442\u043E\u043A \u0456 512 000 \u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432; \u0437\u0430\u0432\u0435\u043B\u0438\u043A\u0438\u0439 \u0432\u043C\u0456\u0441\u0442 \u0437\u0430\u043B\u0438\u0448\u0430\u0454\u0442\u044C\u0441\u044F \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F\u043C\u0438.",
   "Clear selection": "\u0417\u043D\u044F\u0442\u0438 \u0432\u0438\u0434\u0456\u043B\u0435\u043D\u043D\u044F",
   "Drag to reorder steps": "\u041F\u0435\u0440\u0435\u0442\u044F\u0433\u043D\u0456\u0442\u044C, \u0449\u043E\u0431 \u0437\u043C\u0456\u043D\u0438\u0442\u0438 \u043F\u043E\u0440\u044F\u0434\u043E\u043A \u043A\u0440\u043E\u043A\u0456\u0432",
   "Reset all node sizes\u2026": "\u0421\u043A\u0438\u043D\u0443\u0442\u0438 \u0440\u043E\u0437\u043C\u0456\u0440\u0438 \u0432\u0441\u0456\u0445 \u0432\u0443\u0437\u043B\u0456\u0432\u2026",
@@ -1148,6 +1160,12 @@ var uk_default = {
 
 // src/locales/pl.json
 var pl_default = {
+  "Copy embedded note contents?": "Skopiowa\u0107 tre\u015B\u0107 osadzonych notatek?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Wybierz linki lub tre\u015B\u0107 notatek. Obowi\u0105zuje ustawiona g\u0142\u0119boko\u015B\u0107; brakuj\u0105ce, cykliczne i zbyt du\u017Ce notatki pozostaj\u0105 linkami.",
+  "Copy links": "Kopiuj linki",
+  "Expand and copy": "Rozwi\u0144 i kopiuj",
+  "Copy embedded note depth": "G\u0142\u0119boko\u015B\u0107 osadze\u0144 przy kopiowaniu",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 zachowuje linki. Do 3 poziom\xF3w, 32 notatek i 512 000 znak\xF3w; wi\u0119ksza tre\u015B\u0107 pozostaje linkami.",
   "Clear selection": "Wyczy\u015B\u0107 zaznaczenie",
   "Drag to reorder steps": "Przeci\u0105gnij, aby zmieni\u0107 kolejno\u015B\u0107 krok\xF3w",
   "Reset all node sizes\u2026": "Przywr\xF3\u0107 rozmiary wszystkich w\u0119z\u0142\xF3w\u2026",
@@ -1543,6 +1561,12 @@ var pl_default = {
 
 // src/locales/de.json
 var de_default = {
+  "Copy embedded note contents?": "Inhalte eingebetteter Notizen kopieren?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "W\xE4hle Links oder Notizinhalte. Die eingestellte Tiefe gilt; fehlende, zyklische oder zu gro\xDFe Notizen bleiben Links.",
+  "Copy links": "Links kopieren",
+  "Expand and copy": "Erweitern und kopieren",
+  "Copy embedded note depth": "Einbettungstiefe beim Kopieren",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 beh\xE4lt Links. Bis zu 3 Ebenen, 32 Notizen und 512.000 Zeichen; gr\xF6\xDFere Inhalte bleiben Links.",
   "Clear selection": "Auswahl aufheben",
   "Drag to reorder steps": "Ziehen, um Schritte neu anzuordnen",
   "Reset all node sizes\u2026": "Alle Knotengr\xF6\xDFen zur\xFCcksetzen\u2026",
@@ -1938,6 +1962,12 @@ var de_default = {
 
 // src/locales/es.json
 var es_default = {
+  "Copy embedded note contents?": "\xBFCopiar el contenido de las notas incrustadas?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Elige enlaces o contenido. Se aplica la profundidad configurada; las notas ausentes, c\xEDclicas o demasiado grandes quedan como enlaces.",
+  "Copy links": "Copiar enlaces",
+  "Expand and copy": "Expandir y copiar",
+  "Copy embedded note depth": "Profundidad de notas al copiar",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 conserva los enlaces. Hasta 3 niveles, 32 notas y 512 000 caracteres; el contenido mayor queda como enlaces.",
   "Clear selection": "Borrar selecci\xF3n",
   "Drag to reorder steps": "Arrastra para reordenar los pasos",
   "Reset all node sizes\u2026": "Restablecer el tama\xF1o de todos los nodos\u2026",
@@ -2333,6 +2363,12 @@ var es_default = {
 
 // src/locales/fr.json
 var fr_default = {
+  "Copy embedded note contents?": "Copier le contenu des notes int\xE9gr\xE9es ?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Choisissez les liens ou le contenu. La profondeur configur\xE9e est utilis\xE9e ; les notes absentes, cycliques ou trop grandes restent des liens.",
+  "Copy links": "Copier les liens",
+  "Expand and copy": "D\xE9velopper et copier",
+  "Copy embedded note depth": "Profondeur des notes \xE0 copier",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 conserve les liens. Jusqu\u2019\xE0 3 niveaux, 32 notes et 512 000 caract\xE8res ; les contenus plus grands restent des liens.",
   "Clear selection": "Effacer la s\xE9lection",
   "Drag to reorder steps": "Glisser pour r\xE9organiser les \xE9tapes",
   "Reset all node sizes\u2026": "R\xE9initialiser la taille de tous les n\u0153uds\u2026",
@@ -2728,6 +2764,12 @@ var fr_default = {
 
 // src/locales/pt-BR.json
 var pt_BR_default = {
+  "Copy embedded note contents?": "Copiar o conte\xFAdo das notas incorporadas?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Escolha links ou conte\xFAdo. A profundidade configurada \xE9 usada; notas ausentes, c\xEDclicas ou grandes demais permanecem como links.",
+  "Copy links": "Copiar links",
+  "Expand and copy": "Expandir e copiar",
+  "Copy embedded note depth": "Profundidade das notas ao copiar",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 mant\xE9m os links. At\xE9 3 n\xEDveis, 32 notas e 512.000 caracteres; conte\xFAdos maiores permanecem como links.",
   "Clear selection": "Limpar sele\xE7\xE3o",
   "Drag to reorder steps": "Arraste para reordenar as etapas",
   "Reset all node sizes\u2026": "Redefinir o tamanho de todos os n\xF3s\u2026",
@@ -3123,6 +3165,12 @@ var pt_BR_default = {
 
 // src/locales/zh-CN.json
 var zh_CN_default = {
+  "Copy embedded note contents?": "\u590D\u5236\u5D4C\u5165\u7B14\u8BB0\u7684\u5185\u5BB9\uFF1F",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u9009\u62E9\u94FE\u63A5\u6216\u7B14\u8BB0\u5185\u5BB9\u3002\u4F7F\u7528\u8BBE\u7F6E\u7684\u6DF1\u5EA6\uFF1B\u7F3A\u5931\u3001\u5FAA\u73AF\u6216\u8FC7\u5927\u7684\u7B14\u8BB0\u4ECD\u4FDD\u7559\u4E3A\u94FE\u63A5\u3002",
+  "Copy links": "\u590D\u5236\u94FE\u63A5",
+  "Expand and copy": "\u5C55\u5F00\u5E76\u590D\u5236",
+  "Copy embedded note depth": "\u590D\u5236\u65F6\u7684\u5D4C\u5165\u6DF1\u5EA6",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 \u4FDD\u7559\u94FE\u63A5\u3002\u6700\u591A 3 \u5C42\u300132 \u7BC7\u7B14\u8BB0\u548C 512,000 \u4E2A\u5B57\u7B26\uFF1B\u66F4\u5927\u7684\u5185\u5BB9\u4FDD\u7559\u4E3A\u94FE\u63A5\u3002",
   "Clear selection": "\u6E05\u9664\u9009\u62E9",
   "Drag to reorder steps": "\u62D6\u52A8\u4EE5\u8C03\u6574\u6B65\u9AA4\u987A\u5E8F",
   "Reset all node sizes\u2026": "\u91CD\u7F6E\u6240\u6709\u8282\u70B9\u5927\u5C0F\u2026",
@@ -3518,6 +3566,12 @@ var zh_CN_default = {
 
 // src/locales/ja.json
 var ja_default = {
+  "Copy embedded note contents?": "\u57CB\u3081\u8FBC\u307F\u30CE\u30FC\u30C8\u306E\u5185\u5BB9\u3092\u30B3\u30D4\u30FC\u3057\u307E\u3059\u304B\uFF1F",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u30EA\u30F3\u30AF\u307E\u305F\u306F\u5185\u5BB9\u3092\u9078\u3073\u307E\u3059\u3002\u8A2D\u5B9A\u3057\u305F\u6DF1\u3055\u3092\u4F7F\u7528\u3057\u3001\u672A\u5B58\u5728\u30FB\u5FAA\u74B0\u53C2\u7167\u30FB\u5927\u304D\u3059\u304E\u308B\u30CE\u30FC\u30C8\u306F\u30EA\u30F3\u30AF\u306E\u307E\u307E\u6B8B\u3057\u307E\u3059\u3002",
+  "Copy links": "\u30EA\u30F3\u30AF\u3092\u30B3\u30D4\u30FC",
+  "Expand and copy": "\u5C55\u958B\u3057\u3066\u30B3\u30D4\u30FC",
+  "Copy embedded note depth": "\u30B3\u30D4\u30FC\u6642\u306E\u57CB\u3081\u8FBC\u307F\u306E\u6DF1\u3055",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 \u306F\u30EA\u30F3\u30AF\u3092\u4FDD\u6301\u3002\u6700\u5927 3 \u968E\u5C64\u300132 \u30CE\u30FC\u30C8\u3001512,000 \u6587\u5B57\u3002\u305D\u308C\u4EE5\u4E0A\u306E\u5185\u5BB9\u306F\u30EA\u30F3\u30AF\u306E\u307E\u307E\u6B8B\u3057\u307E\u3059\u3002",
   "Clear selection": "\u9078\u629E\u3092\u89E3\u9664",
   "Drag to reorder steps": "\u30C9\u30E9\u30C3\u30B0\u3057\u3066\u30B9\u30C6\u30C3\u30D7\u3092\u4E26\u3079\u66FF\u3048",
   "Reset all node sizes\u2026": "\u3059\u3079\u3066\u306E\u30CE\u30FC\u30C9\u306E\u30B5\u30A4\u30BA\u3092\u30EA\u30BB\u30C3\u30C8\u2026",
@@ -3913,6 +3967,12 @@ var ja_default = {
 
 // src/locales/ko.json
 var ko_default = {
+  "Copy embedded note contents?": "\uD3EC\uD568\uB41C \uB178\uD2B8 \uB0B4\uC6A9\uC744 \uBCF5\uC0AC\uD560\uAE4C\uC694?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\uB9C1\uD06C \uB610\uB294 \uB0B4\uC6A9\uC744 \uC120\uD0DD\uD558\uC138\uC694. \uC124\uC815\uD55C \uAE4A\uC774\uB97C \uC0AC\uC6A9\uD558\uBA70, \uC5C6\uAC70\uB098 \uC21C\uD658 \uCC38\uC870 \uB610\uB294 \uB108\uBB34 \uD070 \uB178\uD2B8\uB294 \uB9C1\uD06C\uB85C \uB0A8\uC2B5\uB2C8\uB2E4.",
+  "Copy links": "\uB9C1\uD06C \uBCF5\uC0AC",
+  "Expand and copy": "\uD3BC\uCCD0\uC11C \uBCF5\uC0AC",
+  "Copy embedded note depth": "\uBCF5\uC0AC\uD560 \uD3EC\uD568 \uB178\uD2B8 \uAE4A\uC774",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0\uC740 \uB9C1\uD06C\uB97C \uC720\uC9C0\uD569\uB2C8\uB2E4. \uCD5C\uB300 3\uB2E8\uACC4, 32\uAC1C \uB178\uD2B8, 512,000\uC790\uC774\uBA70 \uD070 \uB0B4\uC6A9\uC740 \uB9C1\uD06C\uB85C \uB0A8\uC2B5\uB2C8\uB2E4.",
   "Clear selection": "\uC120\uD0DD \uD574\uC81C",
   "Drag to reorder steps": "\uB4DC\uB798\uADF8\uD558\uC5EC \uB2E8\uACC4 \uC21C\uC11C \uBCC0\uACBD",
   "Reset all node sizes\u2026": "\uBAA8\uB4E0 \uB178\uB4DC \uD06C\uAE30 \uCD08\uAE30\uD654\u2026",
@@ -4308,6 +4368,12 @@ var ko_default = {
 
 // src/locales/ru.json
 var ru_default = {
+  "Copy embedded note contents?": "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0432\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0445 \u0437\u0430\u043C\u0435\u0442\u043E\u043A?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0438 \u0438\u043B\u0438 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0437\u0430\u043C\u0435\u0442\u043E\u043A. \u0423\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0434\u0430\u043D\u043D\u0430\u044F \u0433\u043B\u0443\u0431\u0438\u043D\u0430; \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435, \u0446\u0438\u043A\u043B\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0438 \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u0438\u0435 \u0432\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0441\u0441\u044B\u043B\u043A\u0430\u043C\u0438.",
+  "Copy links": "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0438",
+  "Expand and copy": "\u041F\u043E\u0434\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u0438 \u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C",
+  "Copy embedded note depth": "\u0413\u043B\u0443\u0431\u0438\u043D\u0430 \u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438 \u043F\u0440\u0438 \u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u0441\u0441\u044B\u043B\u043A\u0438. \u0414\u043E 3 \u0443\u0440\u043E\u0432\u043D\u0435\u0439, 32 \u0437\u0430\u043C\u0435\u0442\u043E\u043A \u0438 512 000 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432; \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0442\u0435\u043A\u0441\u0442 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0441\u0441\u044B\u043B\u043A\u043E\u0439.",
   "Clear selection": "\u0421\u043D\u044F\u0442\u044C \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
   "Drag to reorder steps": "\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u043E\u0440\u044F\u0434\u043E\u043A \u0448\u0430\u0433\u043E\u0432",
   "Reset all node sizes\u2026": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0440\u0430\u0437\u043C\u0435\u0440\u044B \u0432\u0441\u0435\u0445 \u0443\u0437\u043B\u043E\u0432\u2026",
@@ -10028,6 +10094,84 @@ var ConfirmDialog = class extends import_obsidian4.Modal {
   }
 };
 
+// src/embed-copy.ts
+var COPY_NOTE_LIMIT = 32;
+var COPY_TEXT_LIMIT = 512e3;
+async function expandCopyEmbeds(text, sourcePath, depth, resolve) {
+  const limit = Math.max(0, Math.min(3, Math.floor(depth) || 0));
+  if (!limit || text.length > COPY_TEXT_LIMIT) return text;
+  const cache = /* @__PURE__ */ new Map();
+  let loaded = 0;
+  const expand = async (value, from, remaining, parents) => {
+    if (!remaining) return value;
+    const eol = value.includes("\r\n") ? "\r\n" : "\n";
+    const lines = value.split(/\r?\n/);
+    let fence;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i], marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+      if (fence) {
+        if (marker?.[0] === fence.char && marker.length >= fence.length) fence = void 0;
+        continue;
+      }
+      if (marker) {
+        fence = { char: marker[0], length: marker.length };
+        continue;
+      }
+      const code = [];
+      for (const match of line.matchAll(/(`+).*?\1/g)) code.push([match.index, match.index + match[0].length]);
+      let result2 = "", end = 0;
+      for (const match of line.matchAll(/!\[\[([^\]\n]+)\]\]/g)) {
+        const start = match.index;
+        if (line[start - 1] === "\\" || code.some(([a, b]) => start >= a && start < b)) continue;
+        const target = match[1].split("|")[0], key = from + "\0" + target;
+        if (!cache.has(key)) {
+          if (cache.size >= COPY_NOTE_LIMIT) continue;
+          cache.set(key, resolve(target, from).catch(() => null));
+        }
+        const note = await cache.get(key);
+        if (!note || parents.has(note.path) || loaded + note.text.length > COPY_TEXT_LIMIT) continue;
+        loaded += note.text.length;
+        const branch = new Set(parents);
+        branch.add(note.path);
+        const body = await expand(note.text, note.path, remaining - 1, branch);
+        const indent = /^\s*/.exec(line)[0] + (/^\s*(?:[-+*]|\d+[.)])\s/.test(line) ? "	" : "");
+        const replacement = body.replace(/\r?\n/g, eol + indent);
+        if (value.length - line.length + result2.length + (start - end) + replacement.length + line.length - start - match[0].length > COPY_TEXT_LIMIT) continue;
+        result2 += line.slice(end, start) + replacement;
+        end = start + match[0].length;
+      }
+      if (end) lines[i] = result2 + line.slice(end);
+    }
+    const result = lines.join(eol);
+    return result.length <= COPY_TEXT_LIMIT ? result : value;
+  };
+  return expand(text, sourcePath, limit, /* @__PURE__ */ new Set([sourcePath]));
+}
+function rebaseCopyLinks(text, resolve) {
+  const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  let fence;
+  return text.split(/\r?\n/).map((line) => {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      if (marker?.[0] === fence.char && marker.length >= fence.length) fence = void 0;
+      return line;
+    }
+    if (marker) {
+      fence = { char: marker[0], length: marker.length };
+      return line;
+    }
+    const code = [...line.matchAll(/(`+).*?\1/g)].map((match) => [match.index, match.index + match[0].length]);
+    return line.replace(/(!?\[\[)([^\]#|\n]*)([^\]\n]*)\]\]/g, (all, open, path, tail, offset) => {
+      if (line[offset - 1] === "\\" || code.some(([a, b]) => offset >= a && offset < b)) return all;
+      const target = resolve(path);
+      return target ? open + target + tail + "]]" : all;
+    });
+  }).join(eol);
+}
+
+// src/main.ts
+var import_obsidian7 = require("obsidian");
+
 // src/export.ts
 function escape(value) {
   return value.replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, "\uFFFD").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -10309,7 +10453,7 @@ function hasLargeVisibleTree(doc, state) {
   }
   return false;
 }
-var DEFAULT_SETTINGS = { patternMode: "glob", mapPatterns: "*.mindmap.md\n\u{1F3AF}*.md", language: "auto", nodeEditor: "native", autoOpen: false, rememberLastMode: false, autoRestoreLargeMaps: true, queueExcludedMaps: "\u0430\u0440\u0445\u0456\u0432 \u0442\u0438\u0436\u043D\u0456\u0432\nold", queueExcludedBranches: "\u{1F9CA}\n\u274C", queueMetric: "open-total", queueTaskMarker: true, queueStepTag: true, collapseOnLeft: false, arrowAcrossBranches: false, toolbarMode: "visible", queueToolbarMode: "visible", showMapPreviews: true, collapsePastedBranches: true, hotkeys: {}, widthMode: "fixed", embeddedNoteFontSize: 0, nodeMaxHeight: 0, showDesktopCreationHandles: false };
+var DEFAULT_SETTINGS = { patternMode: "glob", mapPatterns: "*.mindmap.md\n\u{1F3AF}*.md", language: "auto", copyEmbedDepth: 1, nodeEditor: "native", autoOpen: false, rememberLastMode: false, autoRestoreLargeMaps: true, queueExcludedMaps: "\u0430\u0440\u0445\u0456\u0432 \u0442\u0438\u0436\u043D\u0456\u0432\nold", queueExcludedBranches: "\u{1F9CA}\n\u274C", queueMetric: "open-total", queueTaskMarker: true, queueStepTag: true, collapseOnLeft: false, arrowAcrossBranches: false, toolbarMode: "visible", queueToolbarMode: "visible", showMapPreviews: true, collapsePastedBranches: true, hotkeys: {}, widthMode: "fixed", embeddedNoteFontSize: 0, nodeMaxHeight: 0, showDesktopCreationHandles: false };
 var widthModes = () => [["fixed", t("Fixed width")], ["content", t("Fit node content")], ["column", t("Fit visible column")]];
 var toolbarModes = () => [
   ["visible", t("Always show toolbar")],
@@ -10431,6 +10575,7 @@ var TraceViewMindmap = class extends import_obsidian5.Plugin {
       }
     } catch {
     }
+    this.settings.copyEmbedDepth = [0, 1, 2, 3].includes(this.settings.copyEmbedDepth) ? this.settings.copyEmbedDepth : 1;
     this.settings.rememberLastMode = saved?.rememberLastMode === true;
     this.settings.showDesktopCreationHandles = saved?.showDesktopCreationHandles === true;
     if (!["open", "open-total", "closed-total", "total"].includes(this.settings.queueMetric)) this.settings.queueMetric = "open-total";
@@ -11500,6 +11645,61 @@ var MapView = class extends import_obsidian5.EditableFileView {
       this.refreshDeleteButton();
     }
   }
+  async copyBranchText(text, sourcePath) {
+    const depth = this.plugin.settings.copyEmbedDepth;
+    if (!depth || !/!\[\[/.test(text)) {
+      await this.plugin.copy(text);
+      return;
+    }
+    const copy = async (expand) => {
+      const value = expand ? await expandCopyEmbeds(text, sourcePath, depth, async (target, from) => {
+        const { path, subpath } = (0, import_obsidian5.parseLinktext)(target);
+        const file = path ? this.app.metadataCache.getFirstLinkpathDest(path, from) : this.app.vault.getAbstractFileByPath(from);
+        if (!(file instanceof import_obsidian5.TFile) || file.extension !== "md" || file.stat.size > 256e3) return null;
+        const original = await this.app.vault.cachedRead(file);
+        let content = original;
+        if (subpath) {
+          const cache = this.app.metadataCache.getFileCache(file);
+          const range2 = cache ? (0, import_obsidian7.resolveSubpath)(cache, subpath) : null;
+          if (!range2) return null;
+          content = original.slice(range2.start.offset, range2.end?.offset ?? original.length);
+        } else content = content.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "");
+        content = rebaseCopyLinks(content, (link) => {
+          const destination = link ? this.app.metadataCache.getFirstLinkpathDest(link, file.path) : file;
+          return destination?.path ?? null;
+        });
+        return { path: file.path, text: content };
+      }) : text;
+      await this.plugin.copy(value);
+    };
+    const modal = new import_obsidian6.Modal(this.app);
+    modal.onOpen = () => {
+      modal.titleEl.setText(t("Copy embedded note contents?"));
+      modal.contentEl.createEl("p", { text: t("Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.") });
+      const setting = new import_obsidian5.Setting(modal.contentEl);
+      let copying = false;
+      const submit = async (expand) => {
+        if (copying) return;
+        copying = true;
+        for (const button2 of modal.contentEl.querySelectorAll("button")) button2.disabled = true;
+        try {
+          await copy(expand);
+          modal.close();
+        } catch (error) {
+          new import_obsidian5.Notice(message(error), 8e3);
+          copying = false;
+          for (const button2 of modal.contentEl.querySelectorAll("button")) button2.disabled = false;
+        }
+      };
+      setting.addButton((button2) => button2.setButtonText(t("Copy links")).onClick(() => {
+        void submit(false);
+      }));
+      setting.addButton((button2) => button2.setButtonText(t("Expand and copy")).setCta().onClick(() => {
+        void submit(true);
+      }));
+    };
+    modal.open();
+  }
   async reparent(ids, target, position) {
     const doc = this.doc;
     if (!doc || this.changing || this.cutting || this.surface?.isEditing()) return;
@@ -11572,7 +11772,7 @@ var MapView = class extends import_obsidian5.EditableFileView {
           return;
         }
         if (action === "copy") {
-          await this.plugin.copy(copyBranches(doc, ids));
+          await this.copyBranchText(copyBranches(doc, ids), path);
           return;
         }
         if (action === "delete" || action === "cut") {
@@ -11667,7 +11867,7 @@ var MapView = class extends import_obsidian5.EditableFileView {
         return;
       }
       if (action === "copy") {
-        await this.plugin.copy(copyBranch(doc, id));
+        await this.copyBranchText(copyBranch(doc, id), path);
         return;
       }
       if (action === "cut") {
@@ -12917,6 +13117,13 @@ var SettingsTab = class extends import_obsidian5.PluginSettingTab {
         this.plugin.refreshQueues();
       }));
     }
+    new import_obsidian5.Setting(this.containerEl).setName(t("Copy embedded note depth")).setDesc(t("0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.")).addDropdown((dropdown) => {
+      for (const level of [0, 1, 2, 3]) dropdown.addOption(String(level), String(level));
+      dropdown.setValue(String(this.plugin.settings.copyEmbedDepth)).onChange(async (value) => {
+        this.plugin.settings.copyEmbedDepth = Number(value);
+        await this.plugin.saveData(this.plugin.settings);
+      });
+    });
     this.containerEl.createEl("h3", { text: t("Map appearance") });
     if (!import_obsidian5.Platform.isMobile) {
       new import_obsidian5.Setting(this.containerEl).setName(t("Map toolbar")).addDropdown((dropdown) => {

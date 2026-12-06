@@ -1,4 +1,10 @@
 {
+  "Copy embedded note contents?": "포함된 노트 내용을 복사할까요?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "링크 또는 내용을 선택하세요. 설정한 깊이를 사용하며, 없거나 순환 참조 또는 너무 큰 노트는 링크로 남습니다.",
+  "Copy links": "링크 복사",
+  "Expand and copy": "펼쳐서 복사",
+  "Copy embedded note depth": "복사할 포함 노트 깊이",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0은 링크를 유지합니다. 최대 3단계, 32개 노트, 512,000자이며 큰 내용은 링크로 남습니다.",
   "Clear selection": "선택 해제",
   "Drag to reorder steps": "드래그하여 단계 순서 변경",
   "Reset all node sizes…": "모든 노드 크기 초기화…",

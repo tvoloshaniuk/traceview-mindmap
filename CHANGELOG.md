@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.77
+
+### New features
+
+- Choose links or expanded embedded-note contents when copying branches. Configure 0–3 levels; 0 copies the original branch without a prompt. Heading and block embeds are supported, wiki links retain their source context, and code examples stay literal.
+- Bound copy expansion to 32 references and 512,000 text characters; missing, cyclic, unreadable and oversized embeds remain links. Expansion reads notes only. Cut operations keep the exact original Markdown.
+- Translate the copy dialog and depth setting into all 11 supported languages.
+
 ## 1.0.76
 
 ### New features

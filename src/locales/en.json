@@ -1,4 +1,10 @@
 {
+  "Copy embedded note contents?": "Copy embedded note contents?",
+  "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.",
+  "Copy links": "Copy links",
+  "Expand and copy": "Expand and copy",
+  "Copy embedded note depth": "Copy embedded note depth",
+  "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.": "0 keeps links. Up to 3 levels, 32 notes and 512,000 text characters; larger content stays as links.",
   "Clear selection": "Clear selection",
   "Drag to reorder steps": "Drag to reorder steps",
   "Reset all node sizes…": "Reset all node sizes…",
