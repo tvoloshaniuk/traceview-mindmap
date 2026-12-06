@@ -1128,3 +1128,18 @@ test('embedded editing removes obsolete clipping padding when the note is fully 
   assert.equal(f.doc.source,'- Root ^root\n');
   f.flush();const pending=f.frames.size;f.surface.refreshLayout();assert.equal(f.frames.size,pending);
 });
+
+
+test('resizing an existing node while editing preserves the draft and keeps completed dimensions on exit', async t => {
+  const f=fixture(t,'- Root ^root');const changes:any[]=[];f.options.onNodeSizesChange=(before,after)=>changes.push({before,after});
+  let saved='';f.surface.beginEdit('block:root','Root',async text=>{saved=text;return 'block:root';});f.flush();
+  const input=f.host.querySelector<HTMLTextAreaElement>('.tvm-inline-input')!;input.value='Unsaved text';
+  const handle=f.element('Root').querySelector<HTMLButtonElement>('.tvm-node-resize')!;
+  assert.equal(handle.hidden,false);
+  f.pointer('pointerdown',handle,81,10,10);f.pointer('pointermove',f.viewport,81,150,180);f.pointer('pointerup',f.viewport,81,150,180);f.flush();
+  assert.equal(f.host.querySelector('.tvm-inline-input'),input);assert.equal(input.value,'Unsaved text');assert.equal(changes.length,1);
+  const sizes=f.surface.getState().nodeSizes;assert.ok(sizes?.['block:root']);
+  f.pointer('pointerdown',handle,82,10,10);f.pointer('pointermove',f.viewport,82,250,280);f.pointer('pointercancel',f.viewport,82,250,280);f.flush();
+  assert.deepEqual(f.surface.getState().nodeSizes,sizes);assert.equal(changes.length,1);
+  await f.surface.saveForCreation();assert.equal(saved,'Unsaved text');assert.deepEqual(f.surface.getState().nodeSizes,sizes);
+});

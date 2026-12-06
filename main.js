@@ -7233,7 +7233,7 @@ var MapSurface = class {
         this.emitState();
       });
       resize.addEventListener("keydown", (event) => {
-        if (this.editing || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(event.key)) return;
+        if (this.editing && (this.editing.id !== id || !this.editing.original.byId.has(id)) || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(event.key)) return;
         event.preventDefault();
         event.stopPropagation();
         const pos = this.positions.get(id);
@@ -7288,6 +7288,7 @@ var MapSurface = class {
       const el = this.elements.get(this.editing.id);
       if (el) {
         el.classList.add("is-editing");
+        el.querySelector(".tvm-node-resize").hidden = !this.editing.original.byId.has(this.editing.id);
         if (this.editing.embedded) el.classList.add("is-editing-embed");
         else el.append(this.editing.editor.host);
         if (this.editing.embedded?.floating) el.append(this.editing.embedded.slot);
@@ -7444,7 +7445,7 @@ var MapSurface = class {
     for (const id of this.visible) {
       const el = this.elements.get(id);
       el.style.height = "";
-      el.style.minHeight = sizes?.[id] ? `${sizes[id].height}px` : "";
+      el.style.minHeight = sizes?.[id] && id !== this.editing?.id ? `${sizes[id].height}px` : "";
       el.style.width = widthMode === "fixed" || id === this.editing?.id ? `${WIDTH}px` : "max-content";
       el.style.maxWidth = widthMode === "fixed" ? "" : `${WIDTH}px`;
       const content = el.querySelector(".tvm-node-content");
@@ -8151,7 +8152,7 @@ var MapSurface = class {
       event.preventDefault();
       event.stopPropagation();
       const id2 = this.nodeFrom(event.target), position = id2 ? this.positions.get(id2) : void 0;
-      if (!id2 || !position || this.editing || event.button !== 0 || !["map", "vertical"].includes(this.mode)) return;
+      if (!id2 || !position || this.editing && (this.editing.id !== id2 || !this.editing.original.byId.has(id2)) || event.button !== 0 || !["map", "vertical"].includes(this.mode)) return;
       this.select(id2);
       this.resizing = { id: id2, pointer: event.pointerId, capture: resizeHandle, x: event.clientX, y: event.clientY, width: position.width, height: position.height, previous: this.state.nodeSizes?.[id2] };
       this.viewport.classList.add("is-resizing-node");
@@ -8665,6 +8666,10 @@ var MapSurface = class {
     else delete sizes[id];
     if (Object.keys(sizes).length) this.state.nodeSizes = sizes;
     else delete this.state.nodeSizes;
+    if (this.editing) {
+      this.editing.state.nodeSizes = this.state.nodeSizes;
+      if (this.editing.latestState) this.editing.latestState.nodeSizes = this.state.nodeSizes;
+    }
   }
   finishResize(cancel) {
     const resize = this.resizing;

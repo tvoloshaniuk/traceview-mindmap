@@ -364,7 +364,7 @@
 .tvm-node .tvm-node-resize { position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; opacity: 0; cursor: nwse-resize; touch-action: none; }
 .tvm-node .tvm-node-resize::after { content: ''; position: absolute; right: 2px; bottom: 2px; width: 7px; height: 7px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); }
 .tvm-node:is(:hover, .is-selected) .tvm-node-resize, .tvm-node .tvm-node-resize:focus-visible { opacity: 1; }
-.tvm-node.is-editing .tvm-node-resize, .tvm-surface:is([data-layout="outline"], [data-layout="table"]) .tvm-node-resize { display: none; }
+.tvm-surface:is([data-layout="outline"], [data-layout="table"]) .tvm-node-resize { display: none; }
 .tvm-surface.is-resizing-node, .tvm-surface.is-resizing-node * { cursor: nwse-resize !important; }
 .tvm-map-view.has-embed-font-size .tvm-node-content .markdown-embed,
 .tvm-map-view.has-embed-font-size .tvm-node-content .markdown-embed .markdown-preview-view,

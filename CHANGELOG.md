@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.76
+
+### New features
+
+- Resize an existing node with its corner while editing ordinary text or an embedded note. Draft text stays open, completed dimensions survive saving or cancelling text editing, and resize steps remain in the shared Undo history. Temporary unsaved new nodes gain the corner after creation.
+
+### Fixed
+
+- Keep manual preview height separate from editor sizing so unused preview space does not unnecessarily restrict the editing field.
+
 ## 1.0.75
 
 ### Fixed
