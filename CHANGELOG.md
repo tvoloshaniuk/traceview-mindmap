@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.69
+
+### Fixed
+
+- Give editors in small manually resized nodes room for several text lines, bounded by the available viewport. Editing no longer collapses to a one-line field after a small resize, while saved preview dimensions remain unchanged.
+
 ## 1.0.68
 
 ### Fixed

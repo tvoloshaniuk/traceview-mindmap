@@ -141,10 +141,14 @@ export class InlineEditor {
     if (this.driver?.setSearchQuery) this.driver.setSearchQuery(query);
     else if (query.trim() || this.searchOverlay) (this.searchOverlay ??= textareaSearchHighlighter(this.input)).setQuery(query);
   }
-  fitHeight(node: HTMLElement, available: number): void {
+  fitHeight(node: HTMLElement, available: number, viewportAvailable = available): void {
     const field = this.driver?.element ?? this.input;
     const surroundingHeight = node.offsetHeight - field.offsetHeight;
-    field.style.maxHeight = Math.max(26, Math.floor(available - surroundingHeight)) + 'px';
+    const style = field.ownerDocument.defaultView?.getComputedStyle(field);
+    const lineHeight = parseFloat(style?.lineHeight ?? '') || (parseFloat(style?.fontSize ?? '') || 16) * 1.5;
+    const viewportLimit = Math.max(26, viewportAvailable - surroundingHeight);
+    const minimum = Math.min(viewportLimit, lineHeight * 3);
+    field.style.maxHeight = Math.floor(Math.min(viewportLimit, Math.max(minimum, available - surroundingHeight))) + 'px';
   }
   resize(): void {
     if (this.driver) this.driver.resize();

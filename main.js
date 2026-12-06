@@ -6403,10 +6403,14 @@ var InlineEditor = class {
     if (this.driver?.setSearchQuery) this.driver.setSearchQuery(query);
     else if (query.trim() || this.searchOverlay) (this.searchOverlay ?? (this.searchOverlay = textareaSearchHighlighter(this.input))).setQuery(query);
   }
-  fitHeight(node, available) {
+  fitHeight(node, available, viewportAvailable = available) {
     const field = this.driver?.element ?? this.input;
     const surroundingHeight = node.offsetHeight - field.offsetHeight;
-    field.style.maxHeight = Math.max(26, Math.floor(available - surroundingHeight)) + "px";
+    const style = field.ownerDocument.defaultView?.getComputedStyle(field);
+    const lineHeight = parseFloat(style?.lineHeight ?? "") || (parseFloat(style?.fontSize ?? "") || 16) * 1.5;
+    const viewportLimit = Math.max(26, viewportAvailable - surroundingHeight);
+    const minimum = Math.min(viewportLimit, lineHeight * 3);
+    field.style.maxHeight = Math.floor(Math.min(viewportLimit, Math.max(minimum, available - surroundingHeight))) + "px";
   }
   resize() {
     if (this.driver) this.driver.resize();
@@ -7696,12 +7700,9 @@ var MapSurface = class {
     if (!node) return;
     const maxHeight = this.state.nodeSizes?.[this.editing.id]?.height ?? this.options.getNodeMaxHeight?.();
     const contextHeight = this.editing.embedded ? node.offsetHeight - this.editing.editor.host.offsetHeight : 0;
-    const available = Math.min(
-      (this.editorArea().height - EDITOR_VIEWPORT_PADDING * 2) / this.state.camera.scale,
-      this.editing.embedded?.maxHeight ?? Infinity,
-      maxHeight ? Math.max(60, maxHeight - contextHeight) : Infinity
-    );
-    this.editing.editor.fitHeight(this.editing.embedded ? this.editing.editor.host : node, available);
+    const viewportAvailable = Math.min((this.editorArea().height - EDITOR_VIEWPORT_PADDING * 2) / this.state.camera.scale, this.editing.embedded?.maxHeight ?? Infinity);
+    const available = Math.min(viewportAvailable, maxHeight ? Math.max(60, maxHeight - contextHeight) : Infinity);
+    this.editing.editor.fitHeight(this.editing.embedded ? this.editing.editor.host : node, available, viewportAvailable);
   }
   ensureVisible(id, center = false) {
     let pos = this.positions.get(id);

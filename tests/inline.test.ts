@@ -87,3 +87,14 @@ test('multiline prompt takes precedence over sibling creation only inside a sing
   assert.equal(multiline.handleKeydown(key()),false);assert.equal(prompts,1);assert.equal(siblings,0);
   editor.dispose();multiline.dispose();dom.window.close();
 });
+
+test('small manual node heights allow three editor lines while the available viewport remains the limit', () => {
+  const dom=new JSDOM('<body></body>',{pretendToBeVisual:true});
+  const editor=new InlineEditor(dom.window.document,'Text',{save:async()=>{},cancel(){},resize(){}});dom.window.document.body.append(editor.host);
+  editor.input.style.lineHeight='24px';
+  Object.defineProperty(editor.input,'offsetHeight',{value:50});Object.defineProperty(editor.host,'offsetHeight',{value:130});
+  editor.fitHeight(editor.host,72,400);assert.equal(editor.input.style.maxHeight,'72px');
+  editor.fitHeight(editor.host,72,130);assert.equal(editor.input.style.maxHeight,'50px');
+  editor.fitHeight(editor.host,260,400);assert.equal(editor.input.style.maxHeight,'180px');
+  editor.dispose();dom.window.close();
+});
