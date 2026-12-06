@@ -1092,3 +1092,22 @@ test('resize gestures record one undo action on release; cancellation and histor
   f.surface.restoreNodeSizes(undefined);assert.equal(changes.length,1);assert.equal(f.surface.getState().nodeSizes,undefined);
   f.surface.restoreNodeSizes(size);f.surface.resetNodeSizes();assert.equal(changes.length,2);assert.deepEqual(changes[1].before,size);assert.equal(changes[1].after,undefined);
 });
+
+
+test('horizontal column mode aligns descendants across manually sized parents without changing their widths', t => {
+  const source = '- Root ^root\n  - Narrow ^narrow\n    - First ^first\n  - Wide ^wide\n    - Second ^second\n';
+  const f = fixture(t, source);
+  f.options.getWidthMode = () => 'column';
+  const sizes = {'block:narrow': {width:160,height:80},'block:wide':{width:620,height:100}};
+  f.surface.update(f.doc, {...f.surface.getState(),nodeSizes:sizes});
+  const x = (name:string) => /translate\(([-\d.]+)px,/.exec(f.element(name).style.transform)![1];
+  assert.equal(x('Narrow'),x('Wide'));
+  assert.equal(x('First'),x('Second'));
+  assert.ok(Number(x('First')) >= Number(x('Wide')) + 620);
+  assert.equal(f.element('Narrow').style.width,'160px');
+  assert.equal(f.element('Wide').style.width,'620px');
+  assert.deepEqual(f.surface.getState().nodeSizes,sizes);
+  assert.equal(f.doc.source,source);
+  f.options.getWidthMode = () => 'content'; f.surface.refreshLayout();f.flush();
+  assert.notEqual(x('First'),x('Second'));
+});

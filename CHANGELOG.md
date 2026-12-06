@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.74
+
+### Fixed
+
+- Keep horizontal columns aligned after manual node resizing in Fit visible column mode. Descendants start beyond the widest visible parent in each column, while individual node sizes and the Fit node content layout remain unchanged.
+
 ## 1.0.73
 
 ### Fixed
