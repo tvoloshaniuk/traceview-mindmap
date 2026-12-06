@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.71
+
+### Fixed
+
+- Keep the selected-node count badge inside its toolbar button so horizontal toolbar scrolling no longer clips the top of the number.
+
 ## 1.0.70
 
 ### New features

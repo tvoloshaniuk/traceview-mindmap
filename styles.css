@@ -299,7 +299,7 @@
 .tvm-surface.is-selecting { cursor: crosshair; }
 .tvm-icon-button[aria-pressed=true] { background: var(--interactive-accent); color: var(--text-on-accent); }
 .tvm-icon-button[data-count] { position: relative; }
-.tvm-icon-button[data-count]:not([data-count=""])::after { content: attr(data-count); position: absolute; right: -4px; top: -5px; font-size: 10px; padding: 0 3px; border-radius: 8px; background: var(--interactive-accent); color: var(--text-on-accent); }
+.tvm-icon-button[data-count]:not([data-count=""])::after { content: attr(data-count); position: absolute; right: 0; top: 0; font-size: 10px; line-height: 14px; padding: 0 3px; pointer-events: none; border-radius: 8px; background: var(--interactive-accent); color: var(--text-on-accent); }
 
 /* Drop zones stay visible at every scale; the arrow identifies sibling placement. */
 .tvm-node.is-drag-source { opacity: .5; }
