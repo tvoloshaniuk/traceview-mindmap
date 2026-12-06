@@ -6864,7 +6864,9 @@ var MapSurface = class {
     edit.editor.dispose();
     edit.embedded?.restore();
     const state = { ...edit.latestState ?? edit.state, camera: { ...this.state.camera } };
-    this.update(edit.latest ?? edit.original, state);
+    const doc = edit.latest ?? edit.original;
+    if (selected && doc.byId.has(selected)) state.selected = selected;
+    this.update(doc, state);
     if (selected && !edit.editor.multiline) this.reveal(selected);
     else {
       this.viewport.focus({ preventScroll: true });
@@ -6920,6 +6922,9 @@ var MapSurface = class {
       changed = true;
     }
     this.state.selected = id;
+    this.selection = /* @__PURE__ */ new Set([id]);
+    this.selectionAnchor = id;
+    this.hasMarqueeSelection = false;
     if (changed || !this.elements.has(id) || this.editing && !this.editing.editor.host.isConnected) this.render();
     else this.select(id);
     this.ensureVisible(id, true);

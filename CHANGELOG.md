@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.67
+
+### Fixed
+
+- Highlight only the new node while creating it, rather than retaining the previously selected node too.
+- Keep a saved multiline node selected instead of restoring the previous selection; preserve the editor camera position.
+
 ## 1.0.66
 
 ### Improved

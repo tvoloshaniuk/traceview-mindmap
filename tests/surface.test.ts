@@ -1035,3 +1035,23 @@ test('typing skips whole-map layout until editor geometry changes, while externa
   f.surface.refreshLayout();assert.equal(layouts,2,'Explicit refresh must not reuse stale geometry');
   assert.equal(f.doc.source,'- Root ^root\n- Other ^other');
 });
+
+test('a temporary new node is the only highlighted selection while the persisted state stays on the saved note', t => {
+  const f=fixture(t,'- Root ^root\n\t- Existing ^existing');const original=f.doc;
+  const draft=parseMap(addNode(original,'block:root','child','temporary'),original),node=draft.nodes.find(node=>node.text==='temporary')!;
+  f.surface.beginEdit(node.id,'',async()=>undefined,undefined,draft);
+  assert.deepEqual(f.surface.getSelection(),[node.id]);
+  assert.equal(f.host.querySelectorAll('.tvm-node.is-selected').length,1);
+  assert.equal(f.surface.getState().selected,'block:root');
+});
+
+test('saving a multiline editor keeps the edited node selected instead of the prior selection', async t => {
+  const f=fixture(t,'- Prior ^prior\n- Editing ^editing');
+  f.surface.reveal('block:prior');
+  f.surface.beginEdit('block:editing','Editing',async()=> 'block:editing',undefined,undefined,undefined,true);f.flush();
+  const camera=f.surface.getState().camera;
+  f.host.querySelector<HTMLButtonElement>('.mod-cta')!.click();await Promise.resolve();await Promise.resolve();f.flush();
+  assert.equal(f.surface.getState().selected,'block:editing');
+  assert.deepEqual(f.surface.getSelection(),['block:editing']);
+  assert.deepEqual(f.surface.getState().camera,camera);
+});
