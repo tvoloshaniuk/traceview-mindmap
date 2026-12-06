@@ -59,6 +59,7 @@ export interface MapSurfaceOptions {
   onReparent?: (nodeId: string, targetId: string) => void;
   onMoveBranches?: (nodeIds: string[], targetId: string, position: DropPosition) => void;
   onState: (state: MapViewState) => void;
+  onNodeSizesChange?: (before: Record<string, NodeSize> | undefined, after: Record<string, NodeSize> | undefined) => void;
   renderMarkdown: (text: string, el: HTMLElement) => void | Promise<void>;
   renderIcon?: (element: HTMLElement, icon: string) => void;
   onEditEmbed?: (nodeId: string, link: string, frame: HTMLElement, context?: EmbeddedEditContext) => boolean;

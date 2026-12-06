@@ -7226,7 +7226,9 @@ var MapSurface = class {
       resize.addEventListener("dblclick", (event) => {
         event.preventDefault();
         event.stopPropagation();
+        const before = this.state.nodeSizes;
         this.setNodeSize(id);
+        this.recordNodeSizes(before);
         this.scheduleLayout();
         this.emitState();
       });
@@ -7238,7 +7240,9 @@ var MapSurface = class {
         if (!pos) return;
         const size = this.state.nodeSizes?.[id] ?? pos, step = event.shiftKey ? 20 : 5;
         this.preservedEditAnchor = id;
+        const before = this.state.nodeSizes;
         this.setNodeSize(id, event.key === "Home" ? void 0 : { width: size.width + (event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0), height: size.height + (event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0) });
+        this.recordNodeSizes(before);
         this.scheduleLayout();
         this.emitState();
       });
@@ -8616,9 +8620,22 @@ var MapSurface = class {
   }
   resetNodeSizes() {
     if (this.editing || this.resizing || !this.state.nodeSizes) return;
-    delete this.state.nodeSizes;
+    const before = this.state.nodeSizes;
+    this.restoreNodeSizes(void 0);
+    this.recordNodeSizes(before);
+  }
+  restoreNodeSizes(sizes) {
+    if (this.editing || this.resizing || !this.doc) return;
+    const restored = Object.fromEntries(Object.entries(sizes ?? {}).filter(([id]) => this.doc.byId.has(id)).map(([id, size]) => [id, { ...size }]));
+    if (Object.keys(restored).length) this.state.nodeSizes = restored;
+    else delete this.state.nodeSizes;
     this.layout();
     this.emitState();
+  }
+  recordNodeSizes(before) {
+    const after = this.state.nodeSizes, keys = Object.keys(before ?? {});
+    if (keys.length === Object.keys(after ?? {}).length && keys.every((id) => before[id].width === after?.[id]?.width && before[id].height === after?.[id]?.height)) return;
+    this.options.onNodeSizesChange?.(before, after);
   }
   setNodeSize(id, size) {
     const sizes = { ...this.state.nodeSizes };
@@ -8631,7 +8648,11 @@ var MapSurface = class {
     const resize = this.resizing;
     if (!resize) return;
     this.resizing = void 0;
+    const before = { ...this.state.nodeSizes };
+    if (resize.previous) before[resize.id] = resize.previous;
+    else delete before[resize.id];
     if (cancel) this.setNodeSize(resize.id, resize.previous);
+    else this.recordNodeSizes(Object.keys(before).length ? before : void 0);
     this.suppressClickUntil = Date.now() + 250;
     this.preservedEditAnchor = resize.id;
     this.viewport.classList.remove("is-resizing-node");
@@ -10218,10 +10239,11 @@ var History = class {
       return false;
     }
   }
-  push(before, after) {
-    if (before === after) return;
-    this.undoEntries.push({ before, after });
-    while (this.undoEntries.length > 30 || this.undoEntries.length > 1 && this.undoEntries.reduce((n, e) => n + e.before.length + e.after.length, 0) > 8e6) this.undoEntries.shift();
+  push(before, after, nodeSizes) {
+    if (before === after && !nodeSizes) return;
+    const sizes = nodeSizes ? JSON.parse(JSON.stringify(nodeSizes)) : void 0;
+    this.undoEntries.push({ before, after, ...sizes ? { nodeSizes: sizes, sizeBytes: JSON.stringify(sizes).length } : {} });
+    while (this.undoEntries.length > 30 || this.undoEntries.length > 1 && this.undoEntries.reduce((n, e) => n + e.before.length + e.after.length + (e.sizeBytes ?? 0), 0) > 8e6) this.undoEntries.shift();
     this.redoEntries = [];
   }
   peek(direction, current) {
@@ -10231,6 +10253,10 @@ var History = class {
     const expected = direction === "undo" ? item.after : item.before;
     if (current !== expected) throw new Error(t("History stopped because the text changed externally. Undo will preserve those changes."));
     return direction === "undo" ? item.before : item.after;
+  }
+  peekNodeSizes(direction) {
+    const item = (direction === "undo" ? this.undoEntries : this.redoEntries).at(-1);
+    return item?.nodeSizes ? { sizes: direction === "undo" ? item.nodeSizes.before : item.nodeSizes.after } : null;
   }
   commit(direction) {
     const from = direction === "undo" ? this.undoEntries : this.redoEntries;
@@ -11188,6 +11214,11 @@ var MapView = class extends import_obsidian5.EditableFileView {
       onAction: (action, id) => {
         void this.action(action, id);
       },
+      onNodeSizesChange: (before, after) => {
+        if (!this.doc) return;
+        this.history.push(this.doc.source, this.doc.source, { before, after });
+        this.refreshHistory();
+      },
       onMoveBranches: (ids, target, position) => {
         void this.reparent(ids, target, position);
       },
@@ -11473,7 +11504,14 @@ var MapView = class extends import_obsidian5.EditableFileView {
       }
       if (action === "undo" || action === "redo") {
         const next2 = this.history.peek(action, doc.source);
-        if (next2 !== null) await this.apply(doc, next2, action);
+        if (next2 !== null) {
+          const sizes = this.history.peekNodeSizes(action);
+          if (sizes) {
+            this.surface?.restoreNodeSizes(sizes.sizes);
+            this.history.commit(action);
+            this.refreshHistory();
+          } else await this.apply(doc, next2, action);
+        }
         return;
       }
       if (!id) {

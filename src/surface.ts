@@ -682,15 +682,16 @@ export class MapSurface {
       resize.type = 'button'; resize.className = 'tvm-node-resize';
       resize.setAttribute('aria-label', t("Resize node"));
       resize.title = t("Drag to resize. Arrow keys adjust size; Home or double-click resets it.");
-      resize.addEventListener('dblclick', event => { event.preventDefault(); event.stopPropagation(); this.setNodeSize(id); this.scheduleLayout(); this.emitState(); });
+      resize.addEventListener('dblclick', event => { event.preventDefault(); event.stopPropagation(); const before = this.state.nodeSizes; this.setNodeSize(id); this.recordNodeSizes(before); this.scheduleLayout(); this.emitState(); });
       resize.addEventListener('keydown', event => {
         if (this.editing || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'].includes(event.key)) return;
         event.preventDefault(); event.stopPropagation();
         const pos = this.positions.get(id); if (!pos) return;
         const size = this.state.nodeSizes?.[id] ?? pos, step = event.shiftKey ? 20 : 5;
         this.preservedEditAnchor = id;
+        const before = this.state.nodeSizes;
         this.setNodeSize(id, event.key === 'Home' ? undefined : {width: size.width + (event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0), height: size.height + (event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0)});
-        this.scheduleLayout(); this.emitState();
+        this.recordNodeSizes(before); this.scheduleLayout(); this.emitState();
       });
       el.append(resize);
       if (node.blockId) {
@@ -1932,8 +1933,21 @@ export class MapSurface {
 
   resetNodeSizes(): void {
     if (this.editing || this.resizing || !this.state.nodeSizes) return;
-    delete this.state.nodeSizes;
+    const before = this.state.nodeSizes;
+    this.restoreNodeSizes(undefined); this.recordNodeSizes(before);
+  }
+
+  restoreNodeSizes(sizes: Record<string, NodeSize> | undefined): void {
+    if (this.editing || this.resizing || !this.doc) return;
+    const restored = Object.fromEntries(Object.entries(sizes ?? {}).filter(([id]) => this.doc!.byId.has(id)).map(([id, size]) => [id, {...size}]));
+    if (Object.keys(restored).length) this.state.nodeSizes = restored; else delete this.state.nodeSizes;
     this.layout(); this.emitState();
+  }
+
+  private recordNodeSizes(before: Record<string, NodeSize> | undefined): void {
+    const after = this.state.nodeSizes, keys = Object.keys(before ?? {});
+    if (keys.length === Object.keys(after ?? {}).length && keys.every(id => before![id].width === after?.[id]?.width && before![id].height === after?.[id]?.height)) return;
+    this.options.onNodeSizesChange?.(before, after);
   }
 
   private setNodeSize(id: string, size?: NodeSize): void {
@@ -1947,7 +1961,10 @@ export class MapSurface {
     const resize = this.resizing;
     if (!resize) return;
     this.resizing = undefined;
+    const before = {...this.state.nodeSizes};
+    if (resize.previous) before[resize.id] = resize.previous; else delete before[resize.id];
     if (cancel) this.setNodeSize(resize.id, resize.previous);
+    else this.recordNodeSizes(Object.keys(before).length ? before : undefined);
     this.suppressClickUntil = Date.now() + 250;
     this.preservedEditAnchor = resize.id;
     this.viewport.classList.remove('is-resizing-node');

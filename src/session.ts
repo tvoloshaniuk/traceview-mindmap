@@ -4,7 +4,7 @@
  * See LICENSE, LICENSING.md and OBSIDIAN-HOST-PERMISSION.md.
  */
 import { t } from './i18n';
-import type { MapDocument, MapNode, MapViewState } from './types';
+import type { MapDocument, MapNode, MapViewState, NodeSize } from './types';
 import { MIN_SCALE, MAX_SCALE } from './types';
 import { parseMap } from './core';
 
@@ -84,16 +84,20 @@ export function restoreViewState(doc: MapDocument, value: string | null): MapVie
   return restored;
 }
 
+type SizeChange = {before?: Record<string, NodeSize>; after?: Record<string, NodeSize>};
+interface HistoryEntry {before: string; after: string; nodeSizes?: SizeChange; sizeBytes?: number;}
+
 export class History {
-  private undoEntries: { before: string; after: string }[] = [];
-  private redoEntries: { before: string; after: string }[] = [];
+  private undoEntries: HistoryEntry[] = [];
+  private redoEntries: HistoryEntry[] = [];
   can(direction: 'undo' | 'redo', current: string): boolean {
     try { return this.peek(direction, current) !== null; } catch { return false; }
   }
-  push(before: string, after: string): void {
-    if (before === after) return;
-    this.undoEntries.push({ before, after });
-    while (this.undoEntries.length > 30 || (this.undoEntries.length > 1 && this.undoEntries.reduce((n, e) => n + e.before.length + e.after.length, 0) > 8_000_000)) this.undoEntries.shift();
+  push(before: string, after: string, nodeSizes?: SizeChange): void {
+    if (before === after && !nodeSizes) return;
+    const sizes = nodeSizes ? JSON.parse(JSON.stringify(nodeSizes)) as SizeChange : undefined;
+    this.undoEntries.push({ before, after, ...(sizes ? {nodeSizes: sizes, sizeBytes: JSON.stringify(sizes).length} : {}) });
+    while (this.undoEntries.length > 30 || (this.undoEntries.length > 1 && this.undoEntries.reduce((n, e) => n + e.before.length + e.after.length + (e.sizeBytes ?? 0), 0) > 8_000_000)) this.undoEntries.shift();
     this.redoEntries = [];
   }
   peek(direction: 'undo' | 'redo', current: string): string | null {
@@ -103,6 +107,10 @@ export class History {
     const expected = direction === 'undo' ? item.after : item.before;
     if (current !== expected) throw new Error(t("History stopped because the text changed externally. Undo will preserve those changes."));
     return direction === 'undo' ? item.before : item.after;
+  }
+  peekNodeSizes(direction: 'undo' | 'redo'): {sizes: Record<string, NodeSize> | undefined} | null {
+    const item = (direction === 'undo' ? this.undoEntries : this.redoEntries).at(-1);
+    return item?.nodeSizes ? {sizes: direction === 'undo' ? item.nodeSizes.before : item.nodeSizes.after} : null;
   }
   commit(direction: 'undo' | 'redo'): void {
     const from = direction === 'undo' ? this.undoEntries : this.redoEntries;

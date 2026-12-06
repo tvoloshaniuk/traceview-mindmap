@@ -1081,3 +1081,14 @@ test('a touch hold tolerates finger jitter and does not open the mouse context m
   f.pointer('pointercancel',f.viewport,51,56,50);
   const mouse=new f.dom.window.MouseEvent('contextmenu',{bubbles:true,cancelable:true});Object.defineProperty(mouse,'pointerType',{value:'mouse'});source.dispatchEvent(mouse);assert.ok(f.host.querySelector('.tvm-context-menu'));
 });
+
+test('resize gestures record one undo action on release; cancellation and history restore record none', t => {
+  const f=fixture(t,'- Root ^root');const changes:any[]=[];f.options.onNodeSizesChange=(before,after)=>changes.push({before,after});
+  const handle=f.element('Root').querySelector('.tvm-node-resize')!;
+  f.pointer('pointerdown',handle,71,10,10);f.pointer('pointermove',f.viewport,71,30,30);f.pointer('pointermove',f.viewport,71,50,50);assert.equal(changes.length,0);
+  f.pointer('pointerup',f.viewport,71,50,50);assert.equal(changes.length,1);assert.equal(changes[0].before,undefined);
+  const size=f.surface.getState().nodeSizes!;
+  f.pointer('pointerdown',handle,72,10,10);f.pointer('pointermove',f.viewport,72,80,80);f.pointer('pointercancel',f.viewport,72,80,80);assert.equal(changes.length,1);assert.deepEqual(f.surface.getState().nodeSizes,size);
+  f.surface.restoreNodeSizes(undefined);assert.equal(changes.length,1);assert.equal(f.surface.getState().nodeSizes,undefined);
+  f.surface.restoreNodeSizes(size);f.surface.resetNodeSizes();assert.equal(changes.length,2);assert.deepEqual(changes[1].before,size);assert.equal(changes[1].after,undefined);
+});

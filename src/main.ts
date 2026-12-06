@@ -818,6 +818,10 @@ class MapView extends EditableFileView {
         if (component) { this.renderer.removeChild(component); this.renderedNodes.delete(element); }
       },
       onAction: (action, id) => { void this.action(action, id); },
+      onNodeSizesChange: (before, after) => {
+        if (!this.doc) return;
+        this.history.push(this.doc.source, this.doc.source, {before, after}); this.refreshHistory();
+      },
       onMoveBranches: (ids, target, position) => { void this.reparent(ids, target, position); },
       onState: () => {
         const count = this.surface?.getSelection().length ?? 0;
@@ -1041,7 +1045,11 @@ class MapView extends EditableFileView {
       if (!id && !doc.nodes.length && action === 'add-sibling') { await this.beginNodeEdit(doc, action, undefined, recovered); return; }
       if (action === 'undo' || action === 'redo') {
         const next = this.history.peek(action, doc.source);
-        if (next !== null) await this.apply(doc, next, action);
+        if (next !== null) {
+          const sizes = this.history.peekNodeSizes(action);
+          if (sizes) {this.surface?.restoreNodeSizes(sizes.sizes); this.history.commit(action); this.refreshHistory();}
+          else await this.apply(doc, next, action);
+        }
         return;
       }
       if (!id) { new Notice(t("Select a map node first")); return; }

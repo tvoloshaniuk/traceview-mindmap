@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.70
+
+### New features
+
+- Undo and redo manual node resizing, corner resets and resetting all node sizes, in chronological order with text changes. A completed resize gesture adds one history step; cancelled gestures add none. Dimensions remain device-local, and restoring sizes does not write Markdown.
+
 ## 1.0.69
 
 ### Fixed

@@ -72,3 +72,13 @@ test('manual node sizes survive canonical identity changes and reject malformed 
   const checked=parseState(JSON.stringify({...state,nodeSizes:{bad:{width:'500',height:100},huge:{width:1e6,height:-3},nil:null}}))!;
   assert.deepEqual(checked.nodeSizes,{huge:{width:2400,height:40}});
 });
+
+test('resize history interleaves with text edits, snapshots dimensions and keeps external text protection', () => {
+  const history=new History(),sizes={root:{width:500,height:300}};
+  history.push('source','source',{after:sizes});sizes.root.width=900;
+  history.push('source','edited');
+  assert.equal(history.peek('undo','edited'),'source');assert.equal(history.peekNodeSizes('undo'),null);history.commit('undo');
+  assert.equal(history.peek('undo','source'),'source');assert.deepEqual(history.peekNodeSizes('undo'),{sizes:undefined});history.commit('undo');
+  assert.equal(history.peek('redo','source'),'source');assert.deepEqual(history.peekNodeSizes('redo'),{sizes:{root:{width:500,height:300}}});history.commit('redo');
+  assert.equal(history.peek('redo','source'),'edited');history.commit('redo');assert.throws(()=>history.peek('undo','external'));
+});
