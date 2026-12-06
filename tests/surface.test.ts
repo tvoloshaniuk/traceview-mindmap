@@ -1018,3 +1018,20 @@ test('manual node height keeps empty space and reset clears sizes for hidden nod
   assert.equal(f.surface.getState().collapsed.includes(id),true);
   assert.equal(f.actions.length,0);
 });
+
+test('typing skips whole-map layout until editor geometry changes, while external refresh still lays out', t => {
+  const f=fixture(t,'- Root ^root\n- Other ^other');const surface=f.surface as any;
+  let height=44;
+  Object.defineProperty(f.dom.window.HTMLElement.prototype,'offsetWidth',{get(){return this.classList.contains('tvm-node')?328:0;}});
+  Object.defineProperty(f.dom.window.HTMLElement.prototype,'offsetHeight',{get(){return this.classList.contains('tvm-node')?height:0;}});
+  f.update(f.doc.source);
+  f.surface.beginEdit('block:root','Root',async()=> 'block:root');f.flush();
+  let layouts=0;const layout=surface.layoutNodes.bind(surface);surface.layoutNodes=()=>{layouts++;layout();};
+  const input=f.host.querySelector<HTMLTextAreaElement>('.tvm-inline-input')!;
+  for(let i=0;i<20;i++){input.value+='x';input.dispatchEvent(new f.dom.window.Event('input'));f.flush();}
+  assert.equal(layouts,0,'Stable-size typing must retain existing branch geometry');
+  height=70;input.value+=' more text';input.dispatchEvent(new f.dom.window.Event('input'));f.flush();
+  assert.equal(layouts,1,'A growing editor must update the branch geometry');
+  f.surface.refreshLayout();assert.equal(layouts,2,'Explicit refresh must not reuse stale geometry');
+  assert.equal(f.doc.source,'- Root ^root\n- Other ^other');
+});

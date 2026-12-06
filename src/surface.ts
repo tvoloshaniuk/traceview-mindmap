@@ -72,6 +72,7 @@ export class MapSurface {
   private destroyed = false;
   private frame: number | null = null;
   private followAfterLayout = false;
+  private fullLayoutRequested = false;
   private preservedEditAnchor?: string;
   private observer: ResizeObserver | null = null;
   private menu: HTMLDivElement | null = null;
@@ -258,7 +259,7 @@ export class MapSurface {
       allowEmpty: true, multiline,
       emptyFallback: !multiline && original.byId.get(id)?.children.length ? t("Untitled") : undefined,
       save: async text => { const selected = await save(text); onFinish?.(); if (this.editing?.editor === editor) this.finishEdit(selected); },
-      cancel: () => { onFinish?.(); this.finishEdit(); }, resize: () => this.scheduleLayout(true), mount,
+      cancel: () => { onFinish?.(); this.finishEdit(); }, resize: () => this.scheduleLayout(true, true), mount,
       createAbove: event => {
         if (resolveHotkey(event, this.options.getHotkeys?.()) !== 'add-sibling-before') return false;
         if (!event.repeat) this.options.onAction('add-sibling-before', id);
@@ -827,15 +828,17 @@ export class MapSurface {
     if (this.state.selected) this.selection.add(this.state.selected);
   }
 
-  private scheduleLayout(followSelection = false): void {
+  private scheduleLayout(followSelection = false, editorOnly = false): void {
     this.followAfterLayout ||= followSelection;
+    this.fullLayoutRequested ||= !editorOnly;
     if (this.destroyed || this.frame !== null) return;
     const win = this.container.ownerDocument.defaultView;
     if (!win?.requestAnimationFrame) return;
     this.frame = win.requestAnimationFrame(() => {
       this.frame = null;
+      const full = this.fullLayoutRequested; this.fullLayoutRequested = false;
       if (!this.destroyed) {
-        this.layout();
+        if (full || !this.editorGeometryUnchanged()) this.layout();
         if (this.loadingMarkdown && !this.hasPendingMarkdown()) {
           this.setMarkdownLoading(false);
           this.applyCamera();
@@ -847,6 +850,14 @@ export class MapSurface {
       }
       this.followAfterLayout = false;
     });
+  }
+
+  private editorGeometryUnchanged(): boolean {
+    if (!this.editing || (this.mode !== 'map' && this.mode !== 'vertical')) return false;
+    const id = this.editing.id, node = this.elements.get(id), position = this.positions.get(id);
+    if (!node || !position) return false;
+    this.fitEditorHeight();
+    return node.offsetWidth === position.width && node.offsetHeight === position.height;
   }
 
   private layout(): void {
@@ -1151,7 +1162,7 @@ export class MapSurface {
       pos = {x: pos.x + (rect.left - parent.left) / this.state.camera.scale, y: pos.y + (rect.top - parent.top) / this.state.camera.scale,
         width: field.offsetWidth, height: field.offsetHeight};
     }
-    const c = this.state.camera;
+    const c = this.state.camera, previousX = c.x, previousY = c.y;
     const area = this.editing?.id === id ? this.editorArea() : { left: 0, top: 0, ...this.viewportSize() };
     const size = { width: area.width, height: area.height };
     const padding = this.editing?.id === id ? EDITOR_VIEWPORT_PADDING : 44;
@@ -1175,7 +1186,7 @@ export class MapSurface {
       else if (top < area.top + padding) c.y += area.top + padding - top;
       else if (bottom > area.top + size.height - padding) c.y -= bottom - area.top - size.height + padding;
     }
-    this.applyCamera();
+    if (c.x !== previousX || c.y !== previousY) this.applyCamera();
   }
 
   private select(id: string, follow = false, mode: 'single' | 'toggle' | 'range' = 'single'): void {

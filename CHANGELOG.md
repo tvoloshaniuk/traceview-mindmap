@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.66
+
+### Improved
+
+- Reuse map geometry while typing when the edited node keeps the same width and height. Growing editors and explicit refreshes still update the layout normally. Avoid repainting the camera when visibility checks do not move it.
+
 ## 1.0.65
 
 ### Fixed
