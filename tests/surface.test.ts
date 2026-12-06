@@ -1111,3 +1111,20 @@ test('horizontal column mode aligns descendants across manually sized parents wi
   f.options.getWidthMode = () => 'content'; f.surface.refreshLayout();f.flush();
   assert.notEqual(x('First'),x('Second'));
 });
+
+
+test('embedded editing removes obsolete clipping padding when the note is fully visible again', t => {
+  const f=fixture(t,'- Root ^root\n');
+  const frame=f.dom.window.document.createElement('div');frame.className='markdown-embed';
+  f.element('Root').querySelector('.tvm-node-content')!.append(frame);
+  frame.getBoundingClientRect=()=>({left:50,top:-300,right:350,bottom:400,width:300,height:700,x:50,y:-300,toJSON:()=>({})});
+  f.surface.beginEdit('block:root','Unsaved note',async()=>undefined,undefined,undefined,undefined,true,frame);
+  const slot=f.host.querySelector<HTMLElement>('.tvm-embedded-note-editor')!;
+  assert.ok(parseFloat(slot.style.paddingTop)>300);
+  slot.getBoundingClientRect=()=>({left:50,top:50,right:350,bottom:400,width:300,height:350,x:50,y:50,toJSON:()=>({})});
+  f.surface.refreshLayout();f.flush();
+  assert.equal(slot.style.paddingTop,'0px');assert.equal(slot.style.paddingLeft,'0px');
+  assert.equal(f.host.querySelector<HTMLTextAreaElement>('.tvm-inline-input')!.value,'Unsaved note');
+  assert.equal(f.doc.source,'- Root ^root\n');
+  f.flush();const pending=f.frames.size;f.surface.refreshLayout();assert.equal(f.frames.size,pending);
+});

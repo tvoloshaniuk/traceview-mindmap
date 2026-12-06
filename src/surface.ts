@@ -1118,6 +1118,7 @@ export class MapSurface {
       this.world.style.left = `${c.x / c.scale}px`;
       this.world.style.top = `${c.y / c.scale}px`;
     }
+    if (!fast) this.fitEmbeddedEditorClip();
     this.paintEdges(size);
     const grid = 24 * c.scale * 2 ** -Math.floor(Math.log2(c.scale));
     this.viewport.style.backgroundSize = `${grid}px ${grid}px`;
@@ -1130,6 +1131,27 @@ export class MapSurface {
       const el = this.elements.get(id);
       if (el) el.style.visibility = visible || this.editing?.id === id ? '' : 'hidden';
     }
+  }
+
+  private fitEmbeddedEditorClip(): void {
+    const edit = this.editing;
+    if (!edit?.embedded || edit.embedded.floating) return;
+    const slot = edit.embedded.slot, rect = slot.getBoundingClientRect();
+    const viewport = this.viewport.getBoundingClientRect(), area = this.editorArea();
+    const left = viewport.left + area.left + EDITOR_VIEWPORT_PADDING;
+    const top = viewport.top + area.top + EDITOR_VIEWPORT_PADDING;
+    const right = left + area.width - EDITOR_VIEWPORT_PADDING * 2;
+    const bottom = top + area.height - EDITOR_VIEWPORT_PADDING * 2;
+    if (rect.right <= left || rect.left >= right || rect.bottom <= top || rect.top >= bottom) return;
+    const scale = this.state.camera.scale, px = (value: number) => Math.round(value * 100) / 100 + 'px';
+    const paddingTop = px(Math.max(0, (top - rect.top) / scale));
+    const paddingLeft = px(Math.max(0, (left - rect.left) / scale));
+    const width = px(Math.max(26, (Math.min(rect.right, right) - Math.max(rect.left, left)) / scale));
+    if (slot.style.paddingTop === paddingTop && slot.style.paddingLeft === paddingLeft && edit.editor.host.style.width === width) return;
+    slot.style.paddingTop = paddingTop; slot.style.paddingLeft = paddingLeft;
+    edit.editor.host.style.width = width;
+    edit.editor.resize();
+    this.scheduleLayout(false, true);
   }
 
   private editorArea(): { left: number; top: number; width: number; height: number } {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.75
+
+### Fixed
+
+- Recalculate temporary clipping padding for embedded-note editors after camera movement settles. Zooming out or panning a previously clipped note into view no longer retains the old blank space above or beside its editor.
+
 ## 1.0.74
 
 ### Fixed
