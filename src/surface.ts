@@ -87,6 +87,7 @@ export class MapSurface {
   private bounds = { width: 0, height: 0 };
   private mode: MapLayout = 'map';
   private editing?: { id: string; editor: InlineEditor; original: MapDocument; state: MapViewState; latest?: MapDocument; latestState?: MapViewState; embedded?: { slot: HTMLElement; restore: () => void; floating?: boolean; maxHeight?: number } };
+  private lastTouchAt = 0;
   private touchHold?: { pointer: number; x: number; y: number; timer: number };
   private lastPress?: { id: string; time: number; x: number; y: number };
   private dragScrollFrame: number | null = null;
@@ -145,7 +146,10 @@ export class MapSurface {
       if (link && this.options.onHoverLink) { event.stopPropagation(); this.options.onHoverLink(event as MouseEvent, anchor, link); }
     }, { capture: true });
     this.listen(this.viewport, 'dblclick', (e) => { void this.doubleClick(e as MouseEvent); }, { capture: true });
-    this.listen(this.viewport, 'contextmenu', (e) => this.contextMenu(e as MouseEvent));
+    this.listen(this.viewport, 'contextmenu', (e) => this.contextMenu(e as MouseEvent), {capture: true});
+    this.listen(this.viewport, 'dragstart', event => {
+      if (!this.editing && (event.target as Element).closest('img')) {event.preventDefault(); event.stopPropagation();}
+    }, {capture: true});
     this.listen(this.viewport, 'keydown', (e) => this.handleKeydown(e as KeyboardEvent), { capture: true });
     this.listen(this.viewport, 'wheel', (e) => this.wheel(e as WheelEvent), { passive: false });
     this.listen(this.viewport, 'pointerdown', (e) => this.pointerDown(e as PointerEvent));
@@ -1492,11 +1496,14 @@ export class MapSurface {
   }
 
   private pointerDown(event: PointerEvent): void {
+    this.viewport.classList.toggle('is-touch-input', event.pointerType === 'touch');
+    if (event.pointerType === 'touch') this.lastTouchAt = Date.now();
     if (this.resizing) { event.preventDefault(); return; }
     this.preservedEditAnchor = undefined;
     this.stopCoasting();
     const resizeHandle = (event.target as Element).closest<HTMLElement>('.tvm-node-resize');
-    if (resizeHandle) {
+    const resizeId = resizeHandle ? this.nodeFrom(event.target) : null;
+    if (resizeHandle && (event.pointerType !== 'touch' || !!resizeId && this.selection.has(resizeId))) {
       event.preventDefault(); event.stopPropagation();
       const id = this.nodeFrom(event.target), position = id ? this.positions.get(id) : undefined;
       if (!id || !position || this.editing || event.button !== 0 || !['map', 'vertical'].includes(this.mode)) return;
@@ -1587,7 +1594,7 @@ export class MapSurface {
       return;
     }
     if (this.touches.has(event.pointerId)) this.touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (this.touchHold?.pointer === event.pointerId && Math.hypot(event.clientX - this.touchHold.x, event.clientY - this.touchHold.y) > 4) this.cancelTouchHold();
+    if (this.touchHold?.pointer === event.pointerId && Math.hypot(event.clientX - this.touchHold.x, event.clientY - this.touchHold.y) > 8) this.cancelTouchHold();
     if (this.marquee?.pointer === event.pointerId) {
       const box = this.marquee;
       if (!box.moved && Math.hypot(event.clientX - box.x, event.clientY - box.y) < 5) return;
@@ -1630,7 +1637,7 @@ export class MapSurface {
     if (this.pan?.pointer !== event.pointerId) return;
     const dx = event.clientX - this.pan.x;
     const dy = event.clientY - this.pan.y;
-    if (Math.hypot(dx, dy) > 4) this.pan.moved = true;
+    if (Math.hypot(dx, dy) > (event.pointerType === 'touch' ? 8 : 4)) this.pan.moved = true;
     if (!this.pan.moved) return;
     if (this.pan.table) {
       const { element, x, y } = this.pan.table;
@@ -1814,6 +1821,10 @@ export class MapSurface {
   }
 
   private contextMenu(event: MouseEvent): void {
+    const pointerType = (event as PointerEvent).pointerType;
+    if (!this.editing && (pointerType === 'touch' || !pointerType && (this.touches.size > 0 || Date.now() - this.lastTouchAt < 1000))) {
+      event.preventDefault(); event.stopPropagation(); return;
+    }
     if (this.drag?.active) { event.preventDefault(); event.stopPropagation(); return; }
     if (this.editing) return;
     const id = this.nodeFrom(event.target);

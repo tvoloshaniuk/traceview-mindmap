@@ -1055,3 +1055,29 @@ test('saving a multiline editor keeps the edited node selected instead of the pr
   assert.deepEqual(f.surface.getSelection(),['block:editing']);
   assert.deepEqual(f.surface.getState().camera,camera);
 });
+
+test('touching an unselected resize corner pans the map instead of resizing the node', t => {
+  const f=fixture(t,'- Selected ^selected\n- Other ^other');const before=f.surface.getState().camera;
+  const handle=f.element('Other').querySelector('.tvm-node-resize')!;
+  f.pointer('pointerdown',handle,41,100,100);f.pointer('pointermove',f.viewport,41,140,130);f.flush();f.pointer('pointerup',f.viewport,41,140,130);
+  assert.equal(f.surface.getState().nodeSizes,undefined);assert.notDeepEqual(f.surface.getState().camera,before);
+});
+
+test('native image dragging is blocked on the map and remains available inside the editor', t => {
+  const f=fixture(t,'- Picture ^picture',(_text,el)=>{el.innerHTML='<img src="test.png">';});
+  const image=f.host.querySelector('img')!, event=new f.dom.window.Event('dragstart',{bubbles:true,cancelable:true});image.dispatchEvent(event);assert.equal(event.defaultPrevented,true);
+  f.surface.beginEdit('block:picture','Picture',async()=> 'block:picture');
+  const editor=f.host.querySelector('.tvm-inline-editor')!,inside=f.dom.window.document.createElement('img');editor.append(inside);
+  const editable=new f.dom.window.Event('dragstart',{bubbles:true,cancelable:true});inside.dispatchEvent(editable);assert.equal(editable.defaultPrevented,false);
+});
+
+test('a touch hold tolerates finger jitter and does not open the mouse context menu', async t => {
+  const f=fixture(t,'- Source ^source\n- Target ^target');const source=f.element('Source');
+  f.pointer('pointerdown',source,51,50,50);
+  const context=new f.dom.window.MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:50,clientY:50});Object.defineProperty(context,'pointerType',{value:'touch'});source.dispatchEvent(context);
+  assert.equal(context.defaultPrevented,true);assert.equal(f.host.querySelector('.tvm-context-menu'),null);
+  f.pointer('pointermove',f.viewport,51,56,50);await new Promise(r=>setTimeout(r,480));
+  assert.equal((f.surface as any).drag?.active,true);
+  f.pointer('pointercancel',f.viewport,51,56,50);
+  const mouse=new f.dom.window.MouseEvent('contextmenu',{bubbles:true,cancelable:true});Object.defineProperty(mouse,'pointerType',{value:'mouse'});source.dispatchEvent(mouse);assert.ok(f.host.querySelector('.tvm-context-menu'));
+});

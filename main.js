@@ -6570,6 +6570,7 @@ var MapSurface = class {
     this.suppressClickUntil = 0;
     this.bounds = { width: 0, height: 0 };
     this.mode = "map";
+    this.lastTouchAt = 0;
     this.dragScrollFrame = null;
     this.rendered = /* @__PURE__ */ new Map();
     this.markdownQueue = [];
@@ -6629,7 +6630,13 @@ var MapSurface = class {
     this.listen(this.viewport, "dblclick", (e) => {
       void this.doubleClick(e);
     }, { capture: true });
-    this.listen(this.viewport, "contextmenu", (e) => this.contextMenu(e));
+    this.listen(this.viewport, "contextmenu", (e) => this.contextMenu(e), { capture: true });
+    this.listen(this.viewport, "dragstart", (event) => {
+      if (!this.editing && event.target.closest("img")) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, { capture: true });
     this.listen(this.viewport, "keydown", (e) => this.handleKeydown(e), { capture: true });
     this.listen(this.viewport, "wheel", (e) => this.wheel(e), { passive: false });
     this.listen(this.viewport, "pointerdown", (e) => this.pointerDown(e));
@@ -8103,6 +8110,8 @@ var MapSurface = class {
     this.applyCamera(true);
   }
   pointerDown(event) {
+    this.viewport.classList.toggle("is-touch-input", event.pointerType === "touch");
+    if (event.pointerType === "touch") this.lastTouchAt = Date.now();
     if (this.resizing) {
       event.preventDefault();
       return;
@@ -8110,7 +8119,8 @@ var MapSurface = class {
     this.preservedEditAnchor = void 0;
     this.stopCoasting();
     const resizeHandle = event.target.closest(".tvm-node-resize");
-    if (resizeHandle) {
+    const resizeId = resizeHandle ? this.nodeFrom(event.target) : null;
+    if (resizeHandle && (event.pointerType !== "touch" || !!resizeId && this.selection.has(resizeId))) {
       event.preventDefault();
       event.stopPropagation();
       const id2 = this.nodeFrom(event.target), position = id2 ? this.positions.get(id2) : void 0;
@@ -8214,7 +8224,7 @@ var MapSurface = class {
       return;
     }
     if (this.touches.has(event.pointerId)) this.touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (this.touchHold?.pointer === event.pointerId && Math.hypot(event.clientX - this.touchHold.x, event.clientY - this.touchHold.y) > 4) this.cancelTouchHold();
+    if (this.touchHold?.pointer === event.pointerId && Math.hypot(event.clientX - this.touchHold.x, event.clientY - this.touchHold.y) > 8) this.cancelTouchHold();
     if (this.marquee?.pointer === event.pointerId) {
       const box = this.marquee;
       if (!box.moved && Math.hypot(event.clientX - box.x, event.clientY - box.y) < 5) return;
@@ -8263,7 +8273,7 @@ var MapSurface = class {
     if (this.pan?.pointer !== event.pointerId) return;
     const dx = event.clientX - this.pan.x;
     const dy = event.clientY - this.pan.y;
-    if (Math.hypot(dx, dy) > 4) this.pan.moved = true;
+    if (Math.hypot(dx, dy) > (event.pointerType === "touch" ? 8 : 4)) this.pan.moved = true;
     if (!this.pan.moved) return;
     if (this.pan.table) {
       const { element, x, y } = this.pan.table;
@@ -8471,6 +8481,12 @@ var MapSurface = class {
     this.coastFrame = win.requestAnimationFrame(step);
   }
   contextMenu(event) {
+    const pointerType = event.pointerType;
+    if (!this.editing && (pointerType === "touch" || !pointerType && (this.touches.size > 0 || Date.now() - this.lastTouchAt < 1e3))) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     if (this.drag?.active) {
       event.preventDefault();
       event.stopPropagation();

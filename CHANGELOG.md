@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.68
+
+### Fixed
+
+- Require selecting a node before touch corner resizing, so swiping an unselected corner moves the map instead. Hide inactive touch resize handles.
+- Prevent native image dragging outside node editors, allowing a node to be moved by holding its image. Keep native image operations inside editors.
+- Reserve touch long presses for node dragging instead of opening the mouse context menu; tolerate minor finger jitter before the hold activates. Mouse context menus remain available.
+
 ## 1.0.67
 
 ### Fixed

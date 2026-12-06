@@ -395,3 +395,6 @@
 .tvm-markdown-map .tvm-embedded-map-label { max-width: 16em; white-space: normal; flex-shrink: 0; }
 
 .tvm-native-embedded-map > a:first-child { display: none; }
+
+.is-mobile .tvm-node:not(.is-selected) .tvm-node-resize, .tvm-surface.is-touch-input .tvm-node:not(.is-selected) .tvm-node-resize { visibility: hidden; pointer-events: none; }
+.tvm-node:not(.is-editing) .tvm-node-content img { -webkit-user-drag: none; -webkit-touch-callout: none; }
