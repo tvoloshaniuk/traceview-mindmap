@@ -147,3 +147,34 @@ test('native multiline transactions preserve paragraphs while ordinary node draf
     }
   } finally {dom.window.close();}
 });
+
+test('native cursor movements mirror selection without firing text input or resizing the draft', () => {
+  const dom = new JSDOM('<textarea>Before</textarea><div id="tools"></div>');
+  try {
+    const document = dom.window.document, input = document.querySelector('textarea')!;
+    const app:any = {scope:{},workspace:{},keymap:{pushScope(){},popScope(){}}};
+    const owner:any = {app,file:{path:'Note.md'},addChild(){},removeChild(){}};
+    let cursor = 0, inputs = 0;
+    input.addEventListener('input', () => inputs++);
+    class Native {
+      editor:any; cm:any; value = '';
+      editorSuggest = {isShowingSuggestion:()=>false,close(){}};
+      constructor(_app:any, host:HTMLElement) {
+        const content = document.createElement('div'); host.append(content); this.cm = {contentDOM:content};
+        this.editor = {focus(){},setCursor(){},listSelections:()=>[{anchor:{line:0,ch:cursor},head:{line:0,ch:cursor}}],posToOffset:(position:any)=>position.ch};
+      }
+      set(value:string){this.value=value;} get(){return this.value;} destroy(){} onResize(){} onUpdate(){} buildLocalExtensions(){return [];}
+    }
+    const source=ts.transpileModule(readFileSync('src/native-editor.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+    const exports:any={};
+    runInNewContext(source,{exports,require:(name:string)=>name==='obsidian'?{Scope:class {register(){}},MarkdownView:class {}}:name==='./inline'?{singleLine}:name==='./search-highlight'?{nativeSearchHighlighter}:i18n});
+    const driver=exports.mountNativeEditor(owner,input,document.querySelector('#tools'),{handleKeydown:()=>false},Native);
+    const native=owner.editMode;
+    for (let i=0;i<100;i++) {cursor=i%6;native.onUpdate({selectionSet:true},false);}
+    assert.equal(inputs,0); assert.equal(input.value,'Before'); assert.equal(input.selectionStart,cursor);
+    native.set('Changed');cursor=3;native.onUpdate({docChanged:true,selectionSet:true},true);
+    assert.equal(inputs,1);assert.equal(input.value,'Changed');assert.equal(input.selectionStart,3);
+    native.onUpdate({selectionSet:true},false);assert.equal(inputs,1);
+    driver.dispose();
+  } finally {dom.window.close();}
+});

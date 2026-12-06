@@ -104,10 +104,14 @@ export function mountNativeEditor(owner: NativeOwner, input: HTMLTextAreaElement
     if (!active || syncing || !native) return;
     syncing = true;
     try {
-      input.value = normalize(native.get());
+      const value = normalize(native.get()), changed = input.value !== value;
+      if (changed) input.value = value;
       const selection = native.editor.listSelections()[0];
-      if (selection) input.setSelectionRange(native.editor.posToOffset(selection.anchor), native.editor.posToOffset(selection.head));
-      input.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true }));
+      if (selection) {
+        const start = native.editor.posToOffset(selection.anchor), end = native.editor.posToOffset(selection.head);
+        if (input.selectionStart !== start || input.selectionEnd !== end) input.setSelectionRange(start, end);
+      }
+      if (changed) input.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true }));
     } finally { syncing = false; }
   };
   class DraftEditor extends Native {

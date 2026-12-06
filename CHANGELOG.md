@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.65
+
+### Fixed
+
+- Mirror native cursor selections without treating cursor movement as a text edit. Home/End and selection changes no longer trigger draft text handlers and full map layout. Actual text changes still synchronize and preserve local draft recovery.
+
 ## 1.0.64
 
 ### New features
