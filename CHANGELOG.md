@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.83
+
+### Fixed
+
+- Reconcile unchanged branches within their own node ranges instead of repeatedly scanning the full map after an edit. Preserve source bytes, node identities and existing matching rules.
+
 ## 1.0.82
 
 ### Fixed

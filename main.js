@@ -4966,6 +4966,7 @@ function reconcileIds(previous, next) {
   const matched = /* @__PURE__ */ new Map();
   const used = /* @__PURE__ */ new Set();
   const oldByLine = new Map(previous.nodes.map((node) => [node.line, node]));
+  const nextIndex = new Map(next.nodes.map((node, index) => [node, index]));
   let prefix = 0;
   while (prefix < previous.lines.length && prefix < next.lines.length && previous.lines[prefix] === next.lines[prefix]) prefix++;
   let suffix = 0;
@@ -4979,8 +4980,10 @@ function reconcileIds(previous, next) {
   for (const [key, nodes] of newBranches) {
     if (matched.has(nodes[0])) continue;
     const old = oldBranches.get(key);
-    if (nodes.length === 1 && old?.length === 1) for (const node of next.nodes) {
-      if (node.line < nodes[0].line || node.line > nodes[0].endLine || matched.has(node)) continue;
+    if (nodes.length === 1 && old?.length === 1) for (let index = nextIndex.get(nodes[0]); index < next.nodes.length; index++) {
+      const node = next.nodes[index];
+      if (node.line > nodes[0].endLine) break;
+      if (matched.has(node)) continue;
       const prior = oldByLine.get(old[0].line + node.line - nodes[0].line);
       if (prior && !used.has(prior.id)) {
         matched.set(node, prior.id);
