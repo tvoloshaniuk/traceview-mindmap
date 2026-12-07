@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.82
+
+### Fixed
+
+- Index saved node references and label/parent matches when restoring view state. Large maps with changed identities no longer rescan every node for every folded branch. Preserve ambiguous-match safety and all existing state fields.
+- Deduplicate serialized node references with a set rather than repeated linear scans.
+
 ## 1.0.81
 
 ### New features

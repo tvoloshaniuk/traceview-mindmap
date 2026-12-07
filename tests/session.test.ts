@@ -82,3 +82,14 @@ test('resize history interleaves with text edits, snapshots dimensions and keeps
   assert.equal(history.peek('redo','source'),'source');assert.deepEqual(history.peekNodeSizes('redo'),{sizes:{root:{width:500,height:300}}});history.commit('redo');
   assert.equal(history.peek('redo','source'),'edited');history.commit('redo');assert.throws(()=>history.peek('undo','external'));
 });
+
+
+test('restoring many changed identities indexes labels once and preserves every folded branch',()=>{
+  const source='- Root\n'+Array.from({length:300},(_,i)=>'  - Branch '+i+'\n    - Leaf '+i).join('\n');
+  const before=parseMap(source),state={collapsed:before.nodes.filter(n=>n.children.length&&n.parentId).map(n=>n.id),selected:before.nodes.at(-1)!.id,focusRoot:null,camera:{x:1,y:2,scale:1}};
+  const saved=serializeViewState(before,state),after=parseMap(source.replace('Root','Renamed'));
+  let reads=0;for(const node of after.nodes){const value=node.text;Object.defineProperty(node,'text',{get:()=>{reads++;return value;}});}
+  const restored=restoreViewState(after,saved)!;
+  assert.equal(restored.collapsed.length,300);assert.equal(restored.selected,after.nodes.at(-1)!.id);
+  assert.ok(reads<after.nodes.length*10,'Restoration must not rescan all node labels for each saved identity');
+});

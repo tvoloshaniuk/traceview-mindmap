@@ -47,12 +47,16 @@ export function serializeViewState(doc: MapDocument, state: MapViewState): strin
   const canonical = parseMap(doc.source);
   const byLine = new Map(canonical.nodes.map(node => [node.line, node]));
   const refs: NodeReference[] = [];
+  const referenced = new Set<string>();
   const translate = (id: string | null): string | null => {
     if (!id) return null;
     const current = doc.byId.get(id);
     const node = current && byLine.get(current.line);
     if (!node) return null;
-    if (!refs.some(ref => ref.id === node.id)) refs.push({ id: node.id, text: label(node), parent: node.parentId ? label(canonical.byId.get(node.parentId)!) : '', kind: node.kind });
+    if (!referenced.has(node.id)) {
+      referenced.add(node.id);
+      refs.push({ id: node.id, text: label(node), parent: node.parentId ? label(canonical.byId.get(node.parentId)!) : '', kind: node.kind });
+    }
     return node.id;
   };
   const saved: MapViewState = { ...state, collapsed: state.collapsed.map(translate).filter((id): id is string => id !== null), selected: translate(state.selected), focusRoot: translate(state.focusRoot) };
@@ -67,15 +71,34 @@ export function restoreViewState(doc: MapDocument, value: string | null): MapVie
   if (!saved) return undefined;
   let refs: NodeReference[] = [];
   try { const parsed = JSON.parse(value!); if (Array.isArray(parsed.refs)) refs = parsed.refs.filter((ref: NodeReference) => ref && typeof ref.id === 'string' && typeof ref.text === 'string' && typeof ref.parent === 'string'); } catch { /* Invalid state is ignored by parseState. */ }
+  const references = new Map<string, NodeReference>();
+  for (const ref of refs) if (!references.has(ref.id)) references.set(ref.id, ref);
+  let candidates: Map<string, {all: MapNode[]; parents: Map<string, MapNode[]>}> | undefined;
+  const translated = new Map<string, string | null>();
   const translate = (id: string | null): string | null => {
     if (!id) return null;
     if (doc.byId.has(id)) return id;
-    const ref = refs.find(ref => ref.id === id);
+    if (translated.has(id)) return translated.get(id)!;
+    const ref = references.get(id);
     if (!ref) return null;
-    const matches = doc.nodes.filter(node => node.kind === ref.kind && label(node) === ref.text);
-    if (matches.length === 1) return matches[0].id;
-    const sameParent = matches.filter(node => (node.parentId ? label(doc.byId.get(node.parentId)!) : '') === ref.parent);
-    return sameParent.length === 1 ? sameParent[0].id : null;
+    if (!candidates) {
+      candidates = new Map();
+      const labels = new Map(doc.nodes.map(node => [node.id, label(node)]));
+      for (const node of doc.nodes) {
+        const key = node.kind + '|' + labels.get(node.id);
+        let group = candidates.get(key);
+        if (!group) { group = {all: [], parents: new Map()}; candidates.set(key, group); }
+        group.all.push(node);
+        const parent = node.parentId ? labels.get(node.parentId)! : '';
+        let siblings = group.parents.get(parent);
+        if (!siblings) { siblings = []; group.parents.set(parent, siblings); }
+        siblings.push(node);
+      }
+    }
+    const group = candidates.get(ref.kind + '|' + ref.text), sameParent = group?.parents.get(ref.parent);
+    const result = group?.all.length === 1 ? group.all[0].id : sameParent?.length === 1 ? sameParent[0].id : null;
+    translated.set(id, result);
+    return result;
   };
   const restored = { ...saved, collapsed: saved.collapsed.map(translate).filter((id): id is string => id !== null), selected: translate(saved.selected), focusRoot: translate(saved.focusRoot) };
   if (saved.nodeSizes) restored.nodeSizes = Object.fromEntries(Object.entries(saved.nodeSizes).flatMap(([id, size]) => {
