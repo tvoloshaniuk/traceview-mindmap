@@ -8212,6 +8212,7 @@ var MapSurface = class {
     }
     this.preservedEditAnchor = void 0;
     this.stopCoasting();
+    if (event.pointerType === "touch" && !this.touches.size) this.suppressClickUntil = 0;
     const resizeHandle = event.target.closest(".tvm-node-resize");
     const resizeId = resizeHandle ? this.nodeFrom(event.target) : null;
     if (resizeHandle && (event.pointerType !== "touch" || !!resizeId && this.selection.has(resizeId))) {

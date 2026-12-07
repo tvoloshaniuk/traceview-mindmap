@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.79
+
+### Fixed
+
+- Let a fresh touch tap select a node immediately after swiping. The previous swipe’s accidental-click suppression no longer swallows the next deliberate tap; the swipe itself remains protected.
+
 ## 1.0.78
 
 ### Fixed

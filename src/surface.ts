@@ -1525,6 +1525,7 @@ export class MapSurface {
     if (this.resizing) { event.preventDefault(); return; }
     this.preservedEditAnchor = undefined;
     this.stopCoasting();
+    if (event.pointerType === 'touch' && !this.touches.size) this.suppressClickUntil = 0;
     const resizeHandle = (event.target as Element).closest<HTMLElement>('.tvm-node-resize');
     const resizeId = resizeHandle ? this.nodeFrom(event.target) : null;
     if (resizeHandle && (event.pointerType !== 'touch' || !!resizeId && this.selection.has(resizeId))) {

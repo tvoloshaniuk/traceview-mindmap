@@ -1143,3 +1143,12 @@ test('resizing an existing node while editing preserves the draft and keeps comp
   assert.deepEqual(f.surface.getState().nodeSizes,sizes);assert.equal(changes.length,1);
   await f.surface.saveForCreation();assert.equal(saved,'Unsaved text');assert.deepEqual(f.surface.getState().nodeSizes,sizes);
 });
+
+
+test('a fresh touch tap selects immediately after a swipe while the swipe itself cannot click a node', t=>{
+  const f=fixture(t,'- Root ^root\n  - Child ^child');
+  f.pointer('pointerdown',f.viewport,91,100,100);f.pointer('pointermove',f.viewport,91,160,150);f.pointer('pointerup',f.viewport,91,160,150);
+  f.element('Child').click();assert.notEqual(f.surface.getState().selected,'block:child','Synthetic click after swipe stays suppressed');
+  f.pointer('pointerdown',f.element('Child'),92,200,200);f.pointer('pointerup',f.element('Child'),92,200,200);f.element('Child').click();
+  assert.equal(f.surface.getState().selected,'block:child');assert.deepEqual(f.surface.getSelection(),['block:child']);
+});
