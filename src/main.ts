@@ -620,6 +620,7 @@ class MapView extends EditableFileView {
   private refreshTimer = 0;
   private stateTimer = 0;
   private revision = 0;
+  private reloadTask?: Promise<void>;
   private closed = false;
   private waitingForLayout = false;
   private restoredRender: 'inspect' | 'paused' | 'allowed' = 'allowed';
@@ -957,6 +958,19 @@ class MapView extends EditableFileView {
   }
   scheduleReload(): void { window.clearTimeout(this.refreshTimer); this.refreshTimer = window.setTimeout(() => { void this.reload(); }, 120); }
   async reload(): Promise<void> {
+    const task = this.reloadCurrent();
+    this.reloadTask = task;
+    try {
+      let current = task;
+      for (;;) {
+        await current;
+        const latest = this.reloadTask;
+        if (!latest || latest === current) break;
+        current = latest;
+      }
+    } finally { if (this.reloadTask === task) this.reloadTask = undefined; }
+  }
+  private async reloadCurrent(): Promise<void> {
     const revision = ++this.revision;
     if (this.closed || !this.path || !this.surface) return;
     if (this.restoredRender === 'paused') return;

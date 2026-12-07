@@ -11557,6 +11557,21 @@ var MapView = class extends import_obsidian5.EditableFileView {
     }, 120);
   }
   async reload() {
+    const task = this.reloadCurrent();
+    this.reloadTask = task;
+    try {
+      let current = task;
+      for (; ; ) {
+        await current;
+        const latest = this.reloadTask;
+        if (!latest || latest === current) break;
+        current = latest;
+      }
+    } finally {
+      if (this.reloadTask === task) this.reloadTask = void 0;
+    }
+  }
+  async reloadCurrent() {
     const revision = ++this.revision;
     if (this.closed || !this.path || !this.surface) return;
     if (this.restoredRender === "paused") return;

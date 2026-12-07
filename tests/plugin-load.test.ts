@@ -793,3 +793,14 @@ test('planning toolbar preferences update loaded queues without waking deferred 
   for(const mode of ['hidden','hover','visible']){await plugin.setQueueToolbarMode(mode);assert.equal(leaf.view.toolbar.dataset.mode,mode);}
   assert.equal(plugin.settings.toolbarMode,'visible');
 });
+
+
+test('reload callers await the newest overlapping load before returning to save selection', async()=>{
+  const loaded=await loadBundle(null),app=loaded.app as any,leaf:any={app};
+  const view:any=loaded.views.get('traceview-mindmap-map')!(leaf);
+  const finish:(()=>void)[]=[];view.reloadCurrent=()=>new Promise<void>(resolve=>finish.push(resolve));
+  let firstDone=false;const first=view.reload().then(()=>{firstDone=true;});const second=view.reload();
+  finish[0]();await Promise.resolve();await Promise.resolve();assert.equal(firstDone,false);
+  const third=view.reload();finish[1]();await Promise.resolve();await Promise.resolve();assert.equal(firstDone,false);
+  finish[2]();await Promise.all([first,second,third]);assert.equal(firstDone,true);assert.equal(view.reloadTask,undefined);
+});

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.78
+
+### Fixed
+
+- Wait for the newest overlapping map reload before restoring selection after a save. On slower storage, an older reload could return early and select the neighbour occupying the new node’s former line.
+
 ## 1.0.77
 
 ### New features
