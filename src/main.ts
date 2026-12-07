@@ -289,12 +289,13 @@ export default class TraceViewMindmap extends Plugin {
     }));
     this.registerEvent(this.app.vault.on('create', file => { if (file instanceof TFile && this.isMap(file)) this.refreshQueues(); }));
     this.registerEvent(this.app.workspace.on('file-open', file => {
-      const leaf = this.app.workspace.getMostRecentLeaf();
+      const leaf = this.app.workspace.getActiveViewOfType(MarkdownView)?.leaf;
       if (leaf && file) this.scheduleAutoOpen(leaf, file.path);
     }));
     this.registerEvent(this.app.workspace.on('active-leaf-change', leaf => { if (leaf) this.scheduleAutoOpen(leaf); }));
     this.registerEvent(this.app.workspace.on('layout-change', () => {
-      for (const leaf of this.app.workspace.getLeavesOfType('markdown')) this.scheduleAutoOpen(leaf);
+      const leaf = this.app.workspace.getActiveViewOfType(MarkdownView)?.leaf;
+      if (leaf) this.scheduleAutoOpen(leaf);
     }));
   }
 
@@ -310,23 +311,28 @@ export default class TraceViewMindmap extends Plugin {
       || (this.settings.rememberLastMode && this.mapPreferences.has(file.path) && !this.sourcePreferences.has(file.path));
   }
   private scheduleAutoOpen(leaf: WorkspaceLeaf, expectedPath?: string): void {
-    if (this.opening.has(leaf)) return;
+    const workspace = this.app.workspace;
+    const view = leaf.view;
+    if (this.opening.has(leaf) || workspace.getActiveViewOfType(MarkdownView) !== view || !(view instanceof MarkdownView) || !view.file) return;
+    const file = view.file;
+    if (expectedPath && file.path !== expectedPath) return;
+    if (this.sourceLeaves.get(leaf) !== file.path) this.sourceLeaves.delete(leaf);
+    if (!this.opensAsMap(file) || this.sourceLeaves.get(leaf) === file.path) return;
+    const eligible = () => workspace.getActiveViewOfType(MarkdownView) === view && leaf.view === view && view.file === file
+      && workspace.getLeavesOfType('markdown').includes(leaf);
     const previous = this.autoTimers.get(leaf); if (previous !== undefined) window.clearTimeout(previous);
     this.autoTimers.set(leaf, window.setTimeout(() => {
       this.autoTimers.delete(leaf);
-      const view = leaf.view;
-      if (!(view instanceof MarkdownView) || !view.file || (expectedPath && view.file.path !== expectedPath)) return;
-      if (this.sourceLeaves.get(leaf) !== view.file.path) this.sourceLeaves.delete(leaf);
-      if (!this.opensAsMap(view.file) || this.sourceLeaves.get(leaf) === view.file.path) return;
+      if (!eligible() || !this.opensAsMap(file) || this.sourceLeaves.get(leaf) === file.path) return;
       this.opening.add(leaf);
-      const file = view.file;
-      const linkState = this.nativeLinkTargets.get(view); this.nativeLinkTargets.delete(view);
       void (async () => {
         try {
           await view.save();
-          if (leaf.view === view && view.file === file && this.opensAsMap(file) && this.sourceLeaves.get(leaf) !== file.path) {
+          if (eligible() && this.opensAsMap(file) && this.sourceLeaves.get(leaf) !== file.path) {
+            const linkState = this.nativeLinkTargets.get(view); this.nativeLinkTargets.delete(view);
             await this.openMap(file, leaf, undefined, true);
-            if (linkState?.path === file.path && linkState.subpath && leaf.view instanceof MapView) leaf.view.revealSubpath(linkState.subpath);
+            const map = workspace.getActiveViewOfType(MapView);
+            if (map === leaf.view && linkState?.path === file.path && linkState.subpath) map.revealSubpath(linkState.subpath);
           }
         } catch (error) { new Notice(message(error), 8000); }
         finally { this.opening.delete(leaf); }
@@ -405,9 +411,9 @@ export default class TraceViewMindmap extends Plugin {
       this.rememberMaps();
     }
     // Native link navigation already recorded the previous file. Converting its view is the same visit.
-    const state = { type: VIEW, state: { file: file.path, openNow: true }, active: true, ...(replaceHistory ? { popstate: true } : {}) };
+    const state = { type: VIEW, state: { file: file.path, openNow: true }, active: !replaceHistory, ...(replaceHistory ? { popstate: true } : {}) };
     await leaf.setViewState(state);
-    await this.app.workspace.revealLeaf(leaf);
+    if (!replaceHistory) await this.app.workspace.revealLeaf(leaf);
     if (nodeId && leaf.view instanceof MapView) { await leaf.view.reload(); leaf.view.surface?.reveal(nodeId); }
   }
   async openQueue(): Promise<void> {

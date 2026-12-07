@@ -351,7 +351,7 @@ test('native file, active-leaf and layout events open maps after saving; explici
  const dom=new JSDOM('',{pretendToBeVisual:true});const f=await loadBundle({autoOpen:true},dom.window),app=f.app as any,plugin=f.plugin as any;const calls:string[]=[];let saves=0;
  const leaf:any={view:null,setViewState:async(state:any)=>{calls.push(state.type);if(state.type==='traceview-mindmap-map')leaf.view={};}};
  const markdown:any=new f.MarkdownView();markdown.leaf=leaf;markdown.editor={getValue:()=>'- Root\n',setCursor(){},scrollIntoView(){},focus(){}};markdown.save=async()=>{saves++;};
- app.metadataCache={getFileCache:()=>({})};app.workspace.getMostRecentLeaf=()=>leaf;app.workspace.getLeavesOfType=(type:string)=>type==='markdown'?[leaf]:[];app.workspace.revealLeaf=async()=>{};
+ app.metadataCache={getFileCache:()=>({})};app.workspace.getMostRecentLeaf=()=>leaf;app.workspace.getActiveViewOfType=(type:any)=>leaf.view instanceof type?leaf.view:null;app.workspace.getLeavesOfType=(type:string)=>type==='markdown'?[leaf]:[];app.workspace.revealLeaf=async()=>{};
  const tick=()=>new Promise(r=>dom.window.setTimeout(r,20));const event=(name:string)=>(f.registeredEvents as any[]).find(e=>e.name===name).callback;
  for(const [i,name] of ['file-open','active-leaf-change','layout-change'].entries()){const file=new f.TFile(`Native${i}.mindmap.md`);markdown.file=file;leaf.view=markdown;event(name)(name==='file-open'?file:leaf);await tick();assert.equal(calls.at(-1),'traceview-mindmap-map');}
  assert.equal(saves,3);
@@ -359,6 +359,34 @@ test('native file, active-leaf and layout events open maps after saving; explici
  const fresh=await loadBundle({autoOpen:true},dom.window,['Source.mindmap.md']);assert.equal((fresh.plugin as any).sourcePreferences.has(file.path),true);
  await plugin.openMap(file,leaf);assert.equal(plugin.sourcePreferences.has(file.path),false);
  let finish!:()=>void;markdown.save=()=>new Promise<void>(r=>{finish=r;});markdown.file=new f.TFile('Race.mindmap.md');leaf.view=markdown;event('file-open')(markdown.file);await new Promise(r=>dom.window.setTimeout(r,5));leaf.view={};const count=calls.length;finish();await tick();assert.equal(calls.length,count,'A save completing after navigation cannot open the old file');dom.window.close();
+});
+
+test('auto-open skips background leaves and discards a save from a closed or inactive leaf', async () => {
+  const dom = new JSDOM('', {pretendToBeVisual:true});
+  const f = await loadBundle({autoOpen:true}, dom.window);
+  try {
+    const app = f.app as any, plugin = f.plugin as any;
+    const view = new f.MarkdownView() as any;
+    view.file = new f.TFile('Right.mindmap.md');
+    const right = {view}, left = {view:{}};
+    let active = left, open = true, saves = 0, conversions = 0;
+    let finish!: () => void;
+    view.leaf = right;
+    app.metadataCache = {getFileCache: () => ({})};
+    app.workspace.getMostRecentLeaf = () => right;
+    app.workspace.getActiveViewOfType = (type:any) => active.view instanceof type ? active.view : null;
+    app.workspace.getLeavesOfType = () => open ? [right] : [];
+    view.save = () => { saves++; return new Promise<void>(resolve => { finish = resolve; }); };
+    plugin.openMap = async () => { conversions++; };
+    const layout = (f.registeredEvents as any[]).find(e => e.name === 'layout-change').callback;
+    const tick = () => new Promise(resolve => dom.window.setTimeout(resolve, 10));
+    layout(); await tick(); assert.equal(saves,0);
+    active = right; layout(); await tick(); assert.equal(saves,1);
+    active = left; finish(); await tick(); assert.equal(conversions,0);
+    active = right; layout(); await tick(); assert.equal(saves,2);
+    open = false; finish(); await tick(); assert.equal(conversions,0);
+    open = true; layout(); await tick(); finish(); await tick(); assert.equal(conversions,1);
+  } finally { dom.window.close(); }
 });
 
 test('cursor command is additional, checks exact node lines, saves and opens the same leaf at that node',async()=>{
@@ -622,10 +650,13 @@ test('note mode memory respects automatic-map priority, explicit source tabs and
   markdown.file = file;
   markdown.save = async () => {};
   leaf.view = markdown;
+  app.workspace.getActiveViewOfType = () => markdown;
+  app.workspace.getLeavesOfType = () => [leaf];
   plugin.scheduleAutoOpen(leaf);
   await new Promise(resolve => dom.window.setTimeout(resolve, 15));
   assert.equal(opened, 0, 'Explicit Markdown remains usable in the current tab');
   const reopened = {view:markdown};
+  app.workspace.getLeavesOfType = () => [reopened];
   plugin.scheduleAutoOpen(reopened);
   await new Promise(resolve => dom.window.setTimeout(resolve, 15));
   assert.equal(opened, 1, 'Reopening in a fresh tab honors automatic map priority');
@@ -713,8 +744,9 @@ test('automatic map conversion replaces the current native visit while direct ma
   const file=new f.TFile('Plan.mindmap.md');plugin.isMap=()=>true;
   const markdown:any=new f.MarkdownView();markdown.file=file;markdown.save=async()=>{};
   const states:any[]=[];const leaf:any={view:markdown,setViewState:async(state:any)=>states.push(state)};
+  app.workspace.getActiveViewOfType=()=>markdown;app.workspace.getLeavesOfType=(type:string)=>type==='markdown'?[leaf]:[];
   plugin.scheduleAutoOpen(leaf);await new Promise(resolve=>dom.window.setTimeout(resolve,30));
-  assert.equal(states.length,1);assert.equal(states[0].popstate,true);assert.equal(states[0].state.file,file.path);
+  assert.equal(states.length,1);assert.equal(states[0].popstate,true);assert.equal(states[0].active,false);assert.equal(states[0].state.file,file.path);
   await plugin.openMap(file,leaf);assert.equal(states.length,2);assert.equal(states[1].popstate,undefined);
   dom.window.close();
 });
