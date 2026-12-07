@@ -358,6 +358,8 @@ module.exports = __toCommonJS(main_exports);
 
 // src/locales/en.json
 var en_default = {
+  "Create and embed Excalidraw drawing": "Create and embed Excalidraw drawing",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "The editor changed. Drawing saved at {path}; insert its link manually.",
   "Copy embedded note contents?": "Copy embedded note contents?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.",
   "Copy links": "Copy links",
@@ -759,6 +761,8 @@ var en_default = {
 
 // src/locales/uk.json
 var uk_default = {
+  "Create and embed Excalidraw drawing": "\u0421\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u0439 \u0432\u0441\u0442\u0430\u0432\u0438\u0442\u0438 \u043C\u0430\u043B\u044E\u043D\u043E\u043A Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0437\u043C\u0456\u043D\u0438\u0432\u0441\u044F. \u041C\u0430\u043B\u044E\u043D\u043E\u043A \u0437\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u043E \u0432 {path}; \u0432\u0441\u0442\u0430\u0432 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F \u0432\u0440\u0443\u0447\u043D\u0443.",
   "Copy embedded note contents?": "\u041A\u043E\u043F\u0456\u044E\u0432\u0430\u0442\u0438 \u0432\u043C\u0456\u0441\u0442 \u0432\u043A\u043B\u0430\u0434\u0435\u043D\u0438\u0445 \u043D\u043E\u0442\u0430\u0442\u043E\u043A?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u041E\u0431\u0435\u0440\u0438 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F \u0430\u0431\u043E \u0432\u043C\u0456\u0441\u0442 \u043D\u043E\u0442\u0430\u0442\u043E\u043A. \u041F\u0456\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u0432\u0440\u0430\u0445\u043E\u0432\u0443\u0454 \u043D\u0430\u043B\u0430\u0448\u0442\u043E\u0432\u0430\u043D\u0443 \u0433\u043B\u0438\u0431\u0438\u043D\u0443; \u0432\u0456\u0434\u0441\u0443\u0442\u043D\u0456, \u0446\u0438\u043A\u043B\u0456\u0447\u043D\u0456 \u0442\u0430 \u0437\u0430\u0432\u0435\u043B\u0438\u043A\u0456 \u0432\u043A\u043B\u0430\u0434\u0435\u043D\u043D\u044F \u0437\u0430\u043B\u0438\u0448\u0430\u044E\u0442\u044C\u0441\u044F \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F\u043C\u0438.",
   "Copy links": "\u041A\u043E\u043F\u0456\u044E\u0432\u0430\u0442\u0438 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F",
@@ -1160,6 +1164,8 @@ var uk_default = {
 
 // src/locales/pl.json
 var pl_default = {
+  "Create and embed Excalidraw drawing": "Utw\xF3rz i osad\u017A rysunek Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "Edytor si\u0119 zmieni\u0142. Rysunek zapisano w {path}; wstaw link r\u0119cznie.",
   "Copy embedded note contents?": "Skopiowa\u0107 tre\u015B\u0107 osadzonych notatek?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Wybierz linki lub tre\u015B\u0107 notatek. Obowi\u0105zuje ustawiona g\u0142\u0119boko\u015B\u0107; brakuj\u0105ce, cykliczne i zbyt du\u017Ce notatki pozostaj\u0105 linkami.",
   "Copy links": "Kopiuj linki",
@@ -1561,6 +1567,8 @@ var pl_default = {
 
 // src/locales/de.json
 var de_default = {
+  "Create and embed Excalidraw drawing": "Excalidraw-Zeichnung erstellen und einbetten",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "Der Editor wurde ge\xE4ndert. Die Zeichnung liegt unter {path}; f\xFCge den Link manuell ein.",
   "Copy embedded note contents?": "Inhalte eingebetteter Notizen kopieren?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "W\xE4hle Links oder Notizinhalte. Die eingestellte Tiefe gilt; fehlende, zyklische oder zu gro\xDFe Notizen bleiben Links.",
   "Copy links": "Links kopieren",
@@ -1962,6 +1970,8 @@ var de_default = {
 
 // src/locales/es.json
 var es_default = {
+  "Create and embed Excalidraw drawing": "Crear e incrustar dibujo Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "El editor cambi\xF3. El dibujo se guard\xF3 en {path}; inserta el enlace manualmente.",
   "Copy embedded note contents?": "\xBFCopiar el contenido de las notas incrustadas?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Elige enlaces o contenido. Se aplica la profundidad configurada; las notas ausentes, c\xEDclicas o demasiado grandes quedan como enlaces.",
   "Copy links": "Copiar enlaces",
@@ -2363,6 +2373,8 @@ var es_default = {
 
 // src/locales/fr.json
 var fr_default = {
+  "Create and embed Excalidraw drawing": "Cr\xE9er et int\xE9grer un dessin Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "L\u2019\xE9diteur a chang\xE9. Le dessin est enregistr\xE9 dans {path} ; ins\xE9rez le lien manuellement.",
   "Copy embedded note contents?": "Copier le contenu des notes int\xE9gr\xE9es ?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Choisissez les liens ou le contenu. La profondeur configur\xE9e est utilis\xE9e ; les notes absentes, cycliques ou trop grandes restent des liens.",
   "Copy links": "Copier les liens",
@@ -2764,6 +2776,8 @@ var fr_default = {
 
 // src/locales/pt-BR.json
 var pt_BR_default = {
+  "Create and embed Excalidraw drawing": "Criar e incorporar desenho Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "O editor mudou. O desenho foi salvo em {path}; insira o link manualmente.",
   "Copy embedded note contents?": "Copiar o conte\xFAdo das notas incorporadas?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Escolha links ou conte\xFAdo. A profundidade configurada \xE9 usada; notas ausentes, c\xEDclicas ou grandes demais permanecem como links.",
   "Copy links": "Copiar links",
@@ -3165,6 +3179,8 @@ var pt_BR_default = {
 
 // src/locales/zh-CN.json
 var zh_CN_default = {
+  "Create and embed Excalidraw drawing": "\u521B\u5EFA\u5E76\u5D4C\u5165 Excalidraw \u7ED8\u56FE",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "\u7F16\u8F91\u5668\u5DF2\u66F4\u6539\u3002\u7ED8\u56FE\u5DF2\u4FDD\u5B58\u81F3 {path}\uFF1B\u8BF7\u624B\u52A8\u63D2\u5165\u94FE\u63A5\u3002",
   "Copy embedded note contents?": "\u590D\u5236\u5D4C\u5165\u7B14\u8BB0\u7684\u5185\u5BB9\uFF1F",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u9009\u62E9\u94FE\u63A5\u6216\u7B14\u8BB0\u5185\u5BB9\u3002\u4F7F\u7528\u8BBE\u7F6E\u7684\u6DF1\u5EA6\uFF1B\u7F3A\u5931\u3001\u5FAA\u73AF\u6216\u8FC7\u5927\u7684\u7B14\u8BB0\u4ECD\u4FDD\u7559\u4E3A\u94FE\u63A5\u3002",
   "Copy links": "\u590D\u5236\u94FE\u63A5",
@@ -3566,6 +3582,8 @@ var zh_CN_default = {
 
 // src/locales/ja.json
 var ja_default = {
+  "Create and embed Excalidraw drawing": "Excalidraw \u56F3\u3092\u4F5C\u6210\u3057\u3066\u57CB\u3081\u8FBC\u3080",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "\u30A8\u30C7\u30A3\u30BF\u30FC\u304C\u5909\u66F4\u3055\u308C\u307E\u3057\u305F\u3002\u56F3\u306F {path} \u306B\u4FDD\u5B58\u6E08\u307F\u3067\u3059\u3002\u30EA\u30F3\u30AF\u3092\u624B\u52D5\u3067\u633F\u5165\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
   "Copy embedded note contents?": "\u57CB\u3081\u8FBC\u307F\u30CE\u30FC\u30C8\u306E\u5185\u5BB9\u3092\u30B3\u30D4\u30FC\u3057\u307E\u3059\u304B\uFF1F",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u30EA\u30F3\u30AF\u307E\u305F\u306F\u5185\u5BB9\u3092\u9078\u3073\u307E\u3059\u3002\u8A2D\u5B9A\u3057\u305F\u6DF1\u3055\u3092\u4F7F\u7528\u3057\u3001\u672A\u5B58\u5728\u30FB\u5FAA\u74B0\u53C2\u7167\u30FB\u5927\u304D\u3059\u304E\u308B\u30CE\u30FC\u30C8\u306F\u30EA\u30F3\u30AF\u306E\u307E\u307E\u6B8B\u3057\u307E\u3059\u3002",
   "Copy links": "\u30EA\u30F3\u30AF\u3092\u30B3\u30D4\u30FC",
@@ -3967,6 +3985,8 @@ var ja_default = {
 
 // src/locales/ko.json
 var ko_default = {
+  "Create and embed Excalidraw drawing": "Excalidraw \uADF8\uB9BC \uB9CC\uB4E4\uACE0 \uD3EC\uD568\uD558\uAE30",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "\uD3B8\uC9D1\uAE30\uAC00 \uBCC0\uACBD\uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uADF8\uB9BC\uC774 {path}\uC5D0 \uC800\uC7A5\uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uB9C1\uD06C\uB97C \uC9C1\uC811 \uC0BD\uC785\uD558\uC138\uC694.",
   "Copy embedded note contents?": "\uD3EC\uD568\uB41C \uB178\uD2B8 \uB0B4\uC6A9\uC744 \uBCF5\uC0AC\uD560\uAE4C\uC694?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\uB9C1\uD06C \uB610\uB294 \uB0B4\uC6A9\uC744 \uC120\uD0DD\uD558\uC138\uC694. \uC124\uC815\uD55C \uAE4A\uC774\uB97C \uC0AC\uC6A9\uD558\uBA70, \uC5C6\uAC70\uB098 \uC21C\uD658 \uCC38\uC870 \uB610\uB294 \uB108\uBB34 \uD070 \uB178\uD2B8\uB294 \uB9C1\uD06C\uB85C \uB0A8\uC2B5\uB2C8\uB2E4.",
   "Copy links": "\uB9C1\uD06C \uBCF5\uC0AC",
@@ -4368,6 +4388,8 @@ var ko_default = {
 
 // src/locales/ru.json
 var ru_default = {
+  "Create and embed Excalidraw drawing": "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0438 \u0432\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u0440\u0438\u0441\u0443\u043D\u043E\u043A Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0441\u044F. \u0420\u0438\u0441\u0443\u043D\u043E\u043A \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0432 {path}; \u0432\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0443 \u0432\u0440\u0443\u0447\u043D\u0443\u044E.",
   "Copy embedded note contents?": "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0432\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0445 \u0437\u0430\u043C\u0435\u0442\u043E\u043A?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0438 \u0438\u043B\u0438 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0437\u0430\u043C\u0435\u0442\u043E\u043A. \u0423\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0434\u0430\u043D\u043D\u0430\u044F \u0433\u043B\u0443\u0431\u0438\u043D\u0430; \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435, \u0446\u0438\u043A\u043B\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0438 \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u0438\u0435 \u0432\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0441\u0441\u044B\u043B\u043A\u0430\u043C\u0438.",
   "Copy links": "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0438",
@@ -10655,6 +10677,12 @@ var TraceViewMindmap = class extends import_obsidian5.Plugin {
     this.addCommand({ id: "open-queue", name: t("Steps, deadlines and QA"), callback: () => {
       void this.openQueue();
     } });
+    this.addCommand({ id: "create-embedded-drawing", name: t("Create and embed Excalidraw drawing"), checkCallback: (checking) => {
+      const view = this.app.workspace.getActiveViewOfType(MapView);
+      if (!view?.canInsertDrawing()) return false;
+      if (!checking) void view.insertDrawing().catch((error) => new import_obsidian5.Notice(message(error), 8e3));
+      return true;
+    } });
     const commands = [
       ["add-child", t("Add child node"), "add-child"],
       ["add-sibling", t("Add sibling node"), "add-sibling"],
@@ -11132,6 +11160,7 @@ var MapView = class extends import_obsidian5.EditableFileView {
     this.path = "";
     this.hoverPopover = null;
     this.nativeWarning = false;
+    this.drawingBusy = false;
     this.history = new History();
     this.renderer = new import_obsidian5.Component();
     this.renderedNodes = /* @__PURE__ */ new Map();
@@ -11659,6 +11688,41 @@ var MapView = class extends import_obsidian5.EditableFileView {
     } finally {
       this.changing = false;
       this.refreshDeleteButton();
+    }
+  }
+  drawingProvider() {
+    return this.app.plugins?.plugins?.["obsidian-excalidraw-plugin"]?.ea;
+  }
+  canInsertDrawing() {
+    return !this.closed && !this.drawingBusy && !!this.editor && !!this.surface?.isEditing() && typeof this.drawingProvider()?.getAPI === "function";
+  }
+  async insertDrawing() {
+    if (!this.canInsertDrawing()) return;
+    const editor = this.editor, path = this.path, original = editor.getValue();
+    const from = editor.getCursor("from"), to = editor.getCursor("to");
+    const context = this.app.workspace.activeEditor;
+    const sourcePath = context?.editor === editor ? context.file?.path ?? path : path;
+    const valid = () => {
+      const a = editor.getCursor("from"), b = editor.getCursor("to");
+      return !this.closed && this.path === path && this.editor === editor && this.surface?.isEditing() && editor.getValue() === original && a.line === from.line && a.ch === from.ch && b.line === to.line && b.ch === to.ch;
+    };
+    const api = this.drawingProvider().getAPI();
+    this.drawingBusy = true;
+    try {
+      const created = await api.create({ onNewPane: false, silent: true, validateBeforeCreate: () => {
+        if (!valid()) throw new Error(t("The note changed. Open it again at the current line."));
+      } });
+      const file = this.app.vault.getAbstractFileByPath(created);
+      if (!(file instanceof import_obsidian5.TFile)) throw new Error(t("The file changed or was deleted. Search again."));
+      if (!valid()) {
+        new import_obsidian5.Notice(t("The editor changed. Drawing saved at {path}; insert its link manually.", { path: created }), 8e3);
+        return;
+      }
+      editor.replaceSelection("![[" + this.app.metadataCache.fileToLinktext(file, sourcePath, true) + "]]");
+      editor.focus();
+    } finally {
+      this.drawingBusy = false;
+      api.destroy?.();
     }
   }
   async copyBranchText(text, sourcePath) {

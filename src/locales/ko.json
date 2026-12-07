@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "Excalidraw 그림 만들고 포함하기",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "편집기가 변경되었습니다. 그림이 {path}에 저장되었습니다. 링크를 직접 삽입하세요.",
   "Copy embedded note contents?": "포함된 노트 내용을 복사할까요?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "링크 또는 내용을 선택하세요. 설정한 깊이를 사용하며, 없거나 순환 참조 또는 너무 큰 노트는 링크로 남습니다.",
   "Copy links": "링크 복사",

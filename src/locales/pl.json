@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "Utwórz i osadź rysunek Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "Edytor się zmienił. Rysunek zapisano w {path}; wstaw link ręcznie.",
   "Copy embedded note contents?": "Skopiować treść osadzonych notatek?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Wybierz linki lub treść notatek. Obowiązuje ustawiona głębokość; brakujące, cykliczne i zbyt duże notatki pozostają linkami.",
   "Copy links": "Kopiuj linki",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.81
+
+### New features
+
+- Create and embed Excalidraw drawings at the current node-editor cursor with a TraceView command. Uses a fresh public Excalidraw API instance, supports embedded-note editors, respects the drawing folder, and leaves map text untouched until Save.
+- Guard delayed insertion against a changed draft or cursor, and translate the command into all 11 supported languages. The original Excalidraw commands remain unchanged.
+
 ## 1.0.80
 
 ### Fixed

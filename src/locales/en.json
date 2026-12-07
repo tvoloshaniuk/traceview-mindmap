@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "Create and embed Excalidraw drawing",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "The editor changed. Drawing saved at {path}; insert its link manually.",
   "Copy embedded note contents?": "Copy embedded note contents?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.",
   "Copy links": "Copy links",

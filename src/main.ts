@@ -213,6 +213,12 @@ export default class TraceViewMindmap extends Plugin {
     this.addCommand({ id: 'new-map', name: t("Create a simple tree"), callback: () => this.createMap(false) });
     this.addCommand({ id: 'new-vector', name: t("Create a vector (separate template)"), callback: () => this.createMap(true) });
     this.addCommand({ id: 'open-queue', name: t("Steps, deadlines and QA"), callback: () => { void this.openQueue(); } });
+    this.addCommand({id:'create-embedded-drawing',name:t("Create and embed Excalidraw drawing"),checkCallback: checking => {
+      const view=this.app.workspace.getActiveViewOfType(MapView);
+      if (!view?.canInsertDrawing()) return false;
+      if (!checking) void view.insertDrawing().catch(error=>new Notice(message(error),8000));
+      return true;
+    }});
     const commands: [string, string, NodeAction][] = [
       ['add-child', t("Add child node"), 'add-child'], ['add-sibling', t("Add sibling node"), 'add-sibling'],
       ['add-sibling-before', t("Add sibling above"), 'add-sibling-before'],
@@ -607,6 +613,7 @@ class MapView extends EditableFileView {
   editor?: Editor;
   editMode?: unknown;
   private nativeWarning = false;
+  private drawingBusy = false;
   private nativeConstructor?: NativeConstructor;
   private pendingSubpath?: string;
   surface?: MapSurface;
@@ -1038,6 +1045,37 @@ class MapView extends EditableFileView {
     } catch (error) { await this.reload(); throw error; }
     finally { this.changing = false; this.refreshDeleteButton(); }
   }
+  private drawingProvider(): {getAPI: () => {create: (options: {onNewPane: boolean; silent: boolean; validateBeforeCreate: () => void}) => Promise<string>; destroy?: () => void}} | undefined {
+    return (this.app as any).plugins?.plugins?.['obsidian-excalidraw-plugin']?.ea;
+  }
+  canInsertDrawing(): boolean {
+    return !this.closed && !this.drawingBusy && !!this.editor && !!this.surface?.isEditing() && typeof this.drawingProvider()?.getAPI === 'function';
+  }
+  async insertDrawing(): Promise<void> {
+    if (!this.canInsertDrawing()) return;
+    const editor=this.editor!, path=this.path, original=editor.getValue();
+    const from=editor.getCursor('from'), to=editor.getCursor('to');
+    const context=this.app.workspace.activeEditor;
+    const sourcePath=context?.editor===editor ? context.file?.path ?? path : path;
+    const valid=()=> {
+      const a=editor.getCursor('from'),b=editor.getCursor('to');
+      return !this.closed && this.path===path && this.editor===editor && this.surface?.isEditing() && editor.getValue()===original
+        && a.line===from.line && a.ch===from.ch && b.line===to.line && b.ch===to.ch;
+    };
+    const api=this.drawingProvider()!.getAPI();
+    this.drawingBusy=true;
+    try {
+      const created=await api.create({onNewPane:false,silent:true,validateBeforeCreate:()=>{
+        if (!valid()) throw new Error(t("The note changed. Open it again at the current line."));
+      }});
+      const file=this.app.vault.getAbstractFileByPath(created);
+      if (!(file instanceof TFile)) throw new Error(t("The file changed or was deleted. Search again."));
+      if (!valid()) { new Notice(t("The editor changed. Drawing saved at {path}; insert its link manually.",{path:created}),8000); return; }
+      editor.replaceSelection('![['+this.app.metadataCache.fileToLinktext(file,sourcePath,true)+']]');
+      editor.focus();
+    } finally { this.drawingBusy=false; api.destroy?.(); }
+  }
+
   private async copyBranchText(text: string, sourcePath: string): Promise<void> {
     const depth = this.plugin.settings.copyEmbedDepth;
     if (!depth || !/!\[\[/.test(text)) { await this.plugin.copy(text); return; }

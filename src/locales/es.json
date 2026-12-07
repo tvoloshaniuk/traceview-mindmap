@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "Crear e incrustar dibujo Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "El editor cambió. El dibujo se guardó en {path}; inserta el enlace manualmente.",
   "Copy embedded note contents?": "¿Copiar el contenido de las notas incrustadas?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Elige enlaces o contenido. Se aplica la profundidad configurada; las notas ausentes, cíclicas o demasiado grandes quedan como enlaces.",
   "Copy links": "Copiar enlaces",

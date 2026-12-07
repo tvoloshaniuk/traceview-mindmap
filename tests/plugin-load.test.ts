@@ -804,3 +804,19 @@ test('reload callers await the newest overlapping load before returning to save 
   const third=view.reload();finish[1]();await Promise.resolve();await Promise.resolve();assert.equal(firstDone,false);
   finish[2]();await Promise.all([first,second,third]);assert.equal(firstDone,true);assert.equal(view.reloadTask,undefined);
 });
+
+
+test('Excalidraw insertion uses a fresh public API and does not insert into a changed draft',async()=>{
+  const f=await inlineFixture();
+  try {
+    f.view.surface={isEditing:()=>true};assert.equal(f.view.canInsertDrawing(),false);
+    const drawing=new f.TFile('Drawing.excalidraw.md');f.app.vault.getAbstractFileByPath=()=>drawing;
+    f.app.metadataCache={fileToLinktext:()=> 'Drawing.excalidraw'};
+    let destroyed=0,created=0;f.app.plugins={plugins:{'obsidian-excalidraw-plugin':{ea:{getAPI:()=>({
+      create:async(options:any)=>{assert.equal(options.silent,true);assert.equal(options.onNewPane,false);options.validateBeforeCreate();created++;return drawing.path;},destroy:()=>{destroyed++;}
+    })}}}};
+    assert.equal(f.view.canInsertDrawing(),true);await f.view.insertDrawing();assert.equal(f.input.value,'Before ![[Drawing.excalidraw]] after');assert.equal(created,1);assert.equal(destroyed,1);
+    f.app.plugins.plugins['obsidian-excalidraw-plugin'].ea.getAPI=()=>({create:async()=>{f.input.value='Newer user text';return drawing.path;},destroy:()=>{destroyed++;}});
+    await f.view.insertDrawing();assert.equal(f.input.value,'Newer user text');assert.ok(f.notices.some((value:string)=>value.includes('Drawing.excalidraw.md')));assert.equal(destroyed,2);
+  }finally{if(typeof f.close==='function')f.close();else f.close.dispose();f.dom.window.close();}
+});

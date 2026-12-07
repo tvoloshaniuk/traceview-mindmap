@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "Excalidraw 図を作成して埋め込む",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "エディターが変更されました。図は {path} に保存済みです。リンクを手動で挿入してください。",
   "Copy embedded note contents?": "埋め込みノートの内容をコピーしますか？",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "リンクまたは内容を選びます。設定した深さを使用し、未存在・循環参照・大きすぎるノートはリンクのまま残します。",
   "Copy links": "リンクをコピー",

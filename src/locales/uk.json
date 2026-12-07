@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "Створити й вставити малюнок Excalidraw",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "Редактор змінився. Малюнок збережено в {path}; встав посилання вручну.",
   "Copy embedded note contents?": "Копіювати вміст вкладених нотаток?",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "Обери посилання або вміст нотаток. Підстановка враховує налаштовану глибину; відсутні, циклічні та завеликі вкладення залишаються посиланнями.",
   "Copy links": "Копіювати посилання",

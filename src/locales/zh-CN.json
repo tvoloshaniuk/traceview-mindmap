@@ -1,4 +1,6 @@
 {
+  "Create and embed Excalidraw drawing": "创建并嵌入 Excalidraw 绘图",
+  "The editor changed. Drawing saved at {path}; insert its link manually.": "编辑器已更改。绘图已保存至 {path}；请手动插入链接。",
   "Copy embedded note contents?": "复制嵌入笔记的内容？",
   "Choose links or note contents. Expansion uses the configured depth; missing, cyclic or oversized notes stay as links.": "选择链接或笔记内容。使用设置的深度；缺失、循环或过大的笔记仍保留为链接。",
   "Copy links": "复制链接",
