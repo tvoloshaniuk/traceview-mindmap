@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.80
+
+### Fixed
+
+- Keep node-address markers clear of fold buttons in horizontal maps, including larger touch buttons. Node dimensions and vertical layouts remain unchanged.
+
 ## 1.0.79
 
 ### Fixed
