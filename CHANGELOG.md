@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.84
+
+### Fixed
+
+- Background tabs no longer switch from Markdown to a map or steal focus from an open node editor. A delayed automatic switch checks that its original note is still active and leaves focus where the user moved it.
+
 ## 1.0.83
 
 ### Fixed
